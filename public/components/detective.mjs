@@ -1,3 +1,4 @@
+import { rememberInvestigation, clearInvestigation } from '../lib/investigation-state.mjs';
 import { icon } from '../lib/icons.mjs';
 import { element } from '../lib/evidence.mjs';
 
@@ -418,6 +419,7 @@ export function mountDetective(container) {
 
     latest = null;
     sourceSnapshot = null;
+    clearInvestigation();
 
     exportButton.disabled = true;
 
@@ -462,6 +464,8 @@ export function mountDetective(container) {
         notes: payload.notes,
         contract: payload.contract
       };
+
+      rememberInvestigation(sourceSnapshot, latest);
 
       render(data);
 

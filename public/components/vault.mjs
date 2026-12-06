@@ -1,3 +1,4 @@
+import { getMatchingInvestigation } from '../lib/investigation-state.mjs';
 import { icon } from '../lib/icons.mjs';
 
 import {
@@ -456,6 +457,64 @@ export function mountVault(container) {
 
       card.append(main, score, actions);
 
+      const savedFindings =
+        record.report?.findings || [];
+
+      if (savedFindings.length) {
+        const details = element(
+          'details',
+          'vault-saved-findings'
+        );
+
+        details.append(
+          element(
+            'summary',
+            '',
+            `${savedFindings.length} saved AI findings`
+          )
+        );
+
+        const summary =
+          record.report?.investigation?.summary;
+
+        if (summary) {
+          details.append(
+            element('p', 'small', summary)
+          );
+        }
+
+        for (const finding of savedFindings) {
+          const item = element(
+            'div',
+            'vault-finding'
+          );
+
+          item.append(
+            element('strong', '', finding.title),
+            element('p', 'small', finding.explanation),
+            element(
+              'p',
+              'small',
+              `Suggested repair: ${finding.repair}`
+            )
+          );
+
+          for (const citation of finding.citations || []) {
+            item.append(
+              element(
+                'blockquote',
+                'vault-citation',
+                `Line ${citation.line}: ${citation.quote}`
+              )
+            );
+          }
+
+          details.append(item);
+        }
+
+        card.append(details);
+      }
+
       history.append(card);
     });
   }
@@ -516,6 +575,15 @@ export function mountVault(container) {
         ).length > 0
       ).length;
 
+      const source = {
+        title: workspace.title,
+        notes: workspace.notes,
+        contract: document.getElementById('checks').value
+      };
+
+      const investigation =
+        getMatchingInvestigation(source);
+
       await vaultRequest('POST', {
         title: workspace.title,
 
@@ -529,11 +597,14 @@ export function mountVault(container) {
           contract:
             document.getElementById('checks').value,
 
-          findings: []
+          findings: investigation?.findings || [],
+          investigation: investigation || null
         }
       });
 
-      status('Investigation saved successfully.');
+      status(investigation
+        ? 'Investigation and AI findings saved successfully.'
+        : 'Evidence snapshot saved. No matching AI investigation available.');
 
       await load();
 

@@ -187,3 +187,63 @@
     min-height: 160px;
   }
 }
+
+.vault-saved-findings {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  background: #ffffff03;
+}
+
+.vault-saved-findings summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #dddddd;
+  font-weight: 600;
+}
+
+.vault-finding {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #ffffff14;
+  border-radius: 10px;
+  background: #ffffff04;
+  overflow-wrap: anywhere;
+}
+
+.vault-finding strong {
+  color: #f5f5f5;
+  font-size: 13px;
+}
+
+.vault-citation {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid #aaaaaa;
+  background: #ffffff05;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #bdbdbd;
+}
+
+.vault-saved-findings[open] .vault-finding {
+  animation: vault-finding-enter .3s ease both;
+}
+
+@keyframes vault-finding-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .vault-saved-findings[open] .vault-finding {
+    animation: none;
+  }
+}

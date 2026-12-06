@@ -1,3 +1,4 @@
+import { validateVaultFindings } from '../../public/lib/vault-validator.mjs';
 import { getDatabase } from '@netlify/database';
 import { createHash } from 'node:crypto';
 
@@ -130,24 +131,38 @@ export default async function handler(request) {
         }, 400);
       }
 
-      const findings = Array.isArray(report.findings)
-        ? report.findings.slice(0, 12)
-        : [];
-
-      const citationCount = findings.reduce(
-        (sum, item) =>
-          sum + (
-            Array.isArray(item?.citations)
-              ? Math.min(item.citations.length, 8)
-              : 0
-          ),
-        0
+      const {
+        findings,
+        citationCount
+      } = validateVaultFindings(
+        report.notes,
+        report.findings
       );
+
+      const metadata = report.investigation;
+
+      const investigation = metadata &&
+        typeof metadata === 'object'
+        ? {
+            summary: String(metadata.summary || '')
+              .slice(0, 4000),
+            provider: String(metadata.provider || '')
+              .slice(0, 100),
+            model: String(metadata.model || '')
+              .slice(0, 100),
+            generatedAt: String(metadata.generatedAt || '')
+              .slice(0, 100),
+            verifiedCitations: citationCount,
+            findings,
+            provenance: 'client-submitted investigation'
+          }
+        : null;
 
       const safeReport = {
         notes: report.notes,
         contract: report.contract,
         findings,
+        investigation,
         source: 'user-saved snapshot'
       };
 
