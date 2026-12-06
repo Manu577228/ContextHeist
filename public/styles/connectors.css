@@ -1,0 +1,101 @@
+/* CONTEXTHEIST — CONNECTED INTELLIGENCE */
+
+.graph-shell {
+  position: relative;
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 18px;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255,255,255,.09) 1px,
+      transparent 1px
+    );
+
+  background-size: 22px 22px;
+}
+
+.graph-shell .knowledge-svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.knowledge-svg .graph-rail {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: none;
+  opacity: 1;
+  animation: none;
+}
+
+.knowledge-svg .graph-rail.verified {
+  stroke: #bdbdbd;
+}
+
+.knowledge-svg .graph-rail.missing {
+  stroke: #777777;
+}
+
+.knowledge-svg .graph-signal {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 24;
+  opacity: .95;
+
+  animation: graph-signal-travel
+    2.4s linear infinite;
+
+  filter: drop-shadow(
+    0 0 3px rgba(255,255,255,.45)
+  );
+}
+
+@keyframes graph-signal-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+.knowledge-svg .graph-port {
+  opacity: 1;
+}
+
+.knowledge-svg .graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.knowledge-svg .graph-node:hover > rect,
+.knowledge-svg .graph-node:focus-visible > rect {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.graph-inspector {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.graph-legend .legend-line {
+  border-top: 2px solid #eeeeee;
+}
+
+.graph-legend .legend-line.missing {
+  border-top: 2px solid #777777;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .knowledge-svg .graph-signal {
+    animation: none;
+  }
+}

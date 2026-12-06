@@ -1,0 +1,233 @@
+/* =========================================
+   CONTEXTHEIST — FINAL DESIGN REFINEMENT
+   BLACK / WHITE / SILVER
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --refine-black: #080808;
+  --refine-surface: #141414;
+  --refine-silver: #a3a3a3;
+  --refine-white: #f5f5f5;
+  --refine-border: rgba(255,255,255,.12);
+  --refine-ease: cubic-bezier(.22,1,.36,1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #505050 #080808;
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--refine-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: #080808;
+  background: #eeeeee;
+}
+
+.panel {
+  position: relative;
+  border: 1px solid var(--refine-border);
+
+  background-image:
+    radial-gradient(
+      ellipse at top left,
+      rgba(255,255,255,.035),
+      transparent 65%
+    );
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.055);
+
+  transition:
+    border-color .35s var(--refine-ease),
+    box-shadow .35s var(--refine-ease);
+}
+
+.panel:hover {
+  border-color: rgba(255,255,255,.20);
+}
+
+.panel h2 {
+  letter-spacing: -.035em;
+}
+
+.sidebar {
+  background-color: rgba(10,10,10,.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.nav-link {
+  transition:
+    background .25s,
+    color .25s,
+    border-color .25s;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background: rgba(255,255,255,.08);
+}
+
+.nav-link.active .icon {
+  filter: drop-shadow(0 0 6px #ffffff30);
+}
+
+.icon-tile {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.10),
+      rgba(255,255,255,.02)
+    );
+
+  border: 1px solid rgba(255,255,255,.15);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 5px 18px rgba(0,0,0,.22);
+
+  transition:
+    transform .35s var(--refine-ease),
+    border-color .35s;
+}
+
+.icon-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.35);
+}
+
+button:not(:disabled) {
+  transition:
+    transform .2s var(--refine-ease),
+    background .25s,
+    border-color .25s,
+    box-shadow .25s;
+}
+
+button:not(:disabled):active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #eeeeee;
+  outline-offset: 4px;
+}
+
+input:not([type="checkbox"]),
+textarea {
+  transition:
+    border-color .25s,
+    box-shadow .25s;
+}
+
+input:not([type="checkbox"]):focus,
+textarea:focus {
+  border-color: rgba(255,255,255,.45);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.05);
+}
+
+.vault-stat,
+.repair-stat,
+.vault-record,
+.repair-change {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.vault-stat-value,
+.repair-stat-value,
+.repair-ring-value,
+.vault-record-score {
+  font-variant-numeric: tabular-nums;
+}
+
+.vault-stat:hover .icon,
+.repair-stat:hover .icon {
+  animation: refine-icon-lift 1.8s ease-in-out infinite;
+}
+
+@keyframes refine-icon-lift {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.demo-coach {
+  box-shadow:
+    0 24px 100px #000000c0,
+    inset 0 1px 0 #ffffff20;
+}
+
+.demo-progress > div {
+  box-shadow: 0 0 10px #ffffff35;
+}
+
+section[id] {
+  scroll-margin-top: 28px;
+}
+
+.vault-record,
+.repair-change,
+.intelligence-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vault-chart svg,
+.repair-ring svg {
+  overflow: visible;
+}
+
+@media(max-width:600px) {
+  .intelligence-heading {
+    flex-wrap: wrap;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .vault-record-actions {
+    width: 100%;
+  }
+
+  .panel h2 {
+    line-height: 1.25;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
