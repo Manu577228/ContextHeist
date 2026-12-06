@@ -1,0 +1,19 @@
+{
+  "name": "contextheist",
+  "version": "1.0.0",
+  "description": "A minimal handover readiness lab. Open the fictional release handover, run explicit phrase checks, apply sample repairs, and export evidence. AI reviewer uses Netlify AI Gateway through a server-side function.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@netlify/database": "^2.0.4"
+  }
+}

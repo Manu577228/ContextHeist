@@ -1,0 +1,52 @@
+import { mountVault } from '../components/vault.mjs';
+import { icon } from './icons.mjs';
+
+const workspace = document.querySelector('.workspace');
+const footer = document.querySelector('.footer');
+
+const container = document.createElement('div');
+
+container.id = 'vaultMount';
+
+workspace.insertBefore(container, footer);
+
+mountVault(container);
+
+const sidebar = document.querySelector('.sidebar');
+
+const footerNav = sidebar.querySelector(
+  '.sidebar-footer'
+);
+
+const link = document.createElement('a');
+
+link.className = 'nav-link';
+
+link.href = '#vault';
+
+link.innerHTML =
+  icon('database') +
+  '<span>Intelligence Vault</span>';
+
+sidebar.insertBefore(link, footerNav);
+
+function sync() {
+  document.querySelectorAll('.nav-link')
+    .forEach(item => {
+      const active =
+        item.getAttribute('href') ===
+        (location.hash || '#overview');
+
+      item.classList.toggle('active', active);
+
+      if (active) {
+        item.setAttribute('aria-current', 'location');
+      } else {
+        item.removeAttribute('aria-current');
+      }
+    });
+}
+
+window.addEventListener('hashchange', sync);
+
+sync();
