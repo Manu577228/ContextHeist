@@ -40,7 +40,7 @@ export function mountArena(container) {
             </span>
             Blind Challenge Arena
           </h2>
-          <p>Answer each question and cite the source line that supports it.</p>
+          <p>Answer each question. Verify against the handover notes with automatic or manual citations.</p>
         </div>
 
         <button id="arenaStart">
@@ -196,7 +196,7 @@ export function mountArena(container) {
 
           <div class="arena-question"></div>
 
-          <div class="arena-instructions"><strong>1. Answer the question</strong><span>2. Select a supporting source line</span><span>3. Verify both together</span></div>
+          <div class="arena-instructions"><strong>1. Answer the question</strong><span>2. Click Verify response — evidence is matched automatically</span><span>3. Review the result and continue</span></div>
           <label for="arenaAnswer">YOUR RESPONSE</label>
 
           <textarea
@@ -206,7 +206,7 @@ export function mountArena(container) {
           ></textarea>
 
           <p id="citationStatus" class="small" aria-live="polite">
-            Select a supporting source line to verify your answer.
+            Ready to verify. A matching source will be selected automatically unless you choose one manually.
           </p>
 
           <div class="actions">
@@ -227,11 +227,11 @@ export function mountArena(container) {
             AVAILABLE SOURCE EVIDENCE
           </div>
 
-          <p class="small">Click a source line to select it. A correct answer alone is not enough.</p>
+          <p class="small">Choose a line manually if you prefer. Otherwise Verify response selects a matching line when available.</p>
           <div class="arena-selected" id="arenaSelected" aria-live="polite">No citation selected.</div>
           <div class="source-viewer"></div>
           <button type="button" class="secondary" id="arenaFindCitation">Find matching source for my response</button>
-          <p class="small">Optional assistance: finds evidence matching your response and the requirement. Assisted attempts are identified in the report.</p>
+          <p class="small">Preview a matching citation before verifying, or simply click Verify response. Automatic citations are identified in the report.</p>
         </div>
       </div>
     `;
@@ -293,28 +293,29 @@ export function mountArena(container) {
       sources.textContent = 'No handover evidence is available.';
     }
 
-    body.querySelector('#arenaFindCitation').onclick = () => {
-      if (checkStale()) return;
-      const answer = body.querySelector('#arenaAnswer').value.trim();
+    function findCitation(answer, preview = false) {
+      if (checkStale()) return false;
       if (!answer) {
         status.textContent = 'Enter your answer before finding a source.';
         status.classList.add('arena-warning');
         body.querySelector('#arenaAnswer').focus();
-        return;
+        return false;
       }
       const match = matchingEvidence(session.lines, question.expected)
         .find(line => verifyAttempt(answer, question.expected, line).passed);
       if (!match) {
         status.textContent = 'No source supports both this response and the required phrase. Review your answer or repair the notes.';
         status.classList.add('arena-warning');
-        return;
+        return false;
       }
       const button = buttonsByLine.get(match.number);
       button.click();
       assisted = true;
-      button.scrollIntoView({block:'nearest', behavior:'instant'});
-      status.textContent = 'Matching source line ' + match.number + ' selected with assistance. Review it, then verify.';
-    };
+      if (preview) button.scrollIntoView({block:'nearest', behavior:'instant'});
+      status.textContent = 'Matching source line ' + match.number + ' selected automatically.';
+      return true;
+    }
+    body.querySelector('#arenaFindCitation').onclick = () => findCitation(body.querySelector('#arenaAnswer').value.trim(), true);
 
     let submitted = false;
 
@@ -328,11 +329,7 @@ export function mountArena(container) {
         return;
       }
 
-      if (!skipped && !selected) {
-        status.textContent = 'Select a supporting source line, or use Find matching source for my response. No attempt has been recorded.';
-        status.classList.add('arena-warning');
-        return;
-      }
+      if (!skipped && !selected) findCitation(answer);
 
       const outcome = skipped
         ? {
@@ -404,7 +401,8 @@ export function mountArena(container) {
           skipped
             ? 'You marked this task as lacking sufficient context.'
             : `Answer match: ${outcome.answerCorrect ? 'Yes' : 'No'}. ` +
-              `Supporting citation: ${outcome.citationCorrect ? 'Yes' : 'No'}.`
+              `Supporting citation: ${outcome.citationCorrect ? 'Yes' : 'No'}.` +
+              (assisted ? ' Source line ' + selected.number + ' matched automatically.' : '')
         )
       );
 
