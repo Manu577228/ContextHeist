@@ -119,3 +119,9 @@ pre:not(:empty){background:var(--glass);border-color:var(--border)}
 @media(max-width:600px){.workspace{padding:9px 10px 24px}.topbar{min-height:51px;padding:8px}.topbar .mobile-brand{display:none}.atelier-header-nav a{font-size:11px;padding:7px}.atelier-theme #atelier-theme-toggle{font-size:0;padding:8px;min-height:34px}.atelier-theme #atelier-theme-toggle svg{width:18px}.hero.vi-hero{grid-template-columns:1fr;min-height:0}.vi-copy{padding:25px 20px 4px}.vi-copy h1{font-size:44px}.vi-stage{min-height:245px;padding:8px}.vi-stage canvas{height:220px}.vi-stats{grid-template-columns:repeat(2,1fr)}.vi-stat{padding:12px}.vi-stat:nth-child(2){border-right:0}.vi-stat:nth-child(-n+2){border-bottom:1px solid var(--border)}.atelier-rail{grid-template-columns:repeat(3,1fr)}.atelier-bento{gap:8px}.atelier-card{padding:12px;min-height:154px}.atelier-card h3{font-size:12px}.atelier-card p{font-size:10px}.atelier-card-graphic{width:43px;height:43px}.atelier-card-value{font-size:23px}.atelier-card-icon{width:28px;height:28px}.atelier-card-icon .icon{width:16px}.panel{padding:17px}.vi-spatial canvas{height:310px}.atelier-import-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:360px){.atelier-bento{grid-template-columns:1fr}.vi-copy h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Keep interactive targets stationary, including while hovering after a theme reload. */
+button:not(:disabled):hover,button:not(:disabled):active{transform:none}
+#atelier-theme-toggle{width:90px;flex:0 0 90px;transition:background-color .15s,color .15s,border-color .15s;transform:none!important}
+.atelier-header-nav{overscroll-behavior-inline:contain}
+@media(max-width:600px){.atelier-theme #atelier-theme-toggle{width:36px;flex:0 0 36px}}

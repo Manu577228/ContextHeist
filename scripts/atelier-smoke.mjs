@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true,...(process.env.ATELIER_BROWSER?{executablePath:process.env.ATELIER_BROWSER}:{})});
 try{
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  const errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('dialog',d=>d.accept());
@@ -13,6 +13,7 @@ try{
  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+ await page.screenshot({path:'atelier-initial-light.png',fullPage:false});
  assert.equal(await page.locator('.atelier-card').count(),6);
  assert.equal(await page.locator('.atelier-rail a').count(),6);
  for(const a of await page.locator('.atelier-rail a').all()){const hash=await a.getAttribute('href');assert.equal(await page.locator(hash).count(),1,hash)}
@@ -21,6 +22,7 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.screenshot({path:'atelier-initial-dark.png',fullPage:false});
  await page.locator('#atelier-theme-toggle').click();
  await page.locator('#title').fill('Browser smoke test');
  await page.locator('#notes').fill('Deploy to staging.');
