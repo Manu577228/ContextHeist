@@ -57,6 +57,25 @@ try{
  await page.waitForFunction(()=>document.querySelector('.vi-stat strong').textContent==='100%');
  assert.equal(await page.locator('#score').textContent(),'2/2');
  assert.match(await page.locator('#repairDelta').textContent(),/\+50 pp/);
+ // Regression: a correct answer must never silently become a failed attempt for missing citation.
+ await page.locator('#arenaStart').click();
+ await page.locator('#arenaAnswer').fill('staging');
+ await page.locator('#arenaSubmit').click();
+ assert.match(await page.locator('#citationStatus').textContent(),/No attempt has been recorded/);
+ assert.equal(await page.locator('#arenaAnswer').isEnabled(),true);
+ await page.locator('#arenaFindCitation').click();
+ assert.match(await page.locator('#arenaSelected').textContent(),/Selected line 1/);
+ await page.locator('#arenaSubmit').click();
+ await page.getByRole('button',{name:'Next question →',exact:true}).click();
+ await page.locator('#arenaAnswer').fill('wrong answer');
+ await page.locator('#arena .source-line').nth(1).click();
+ await page.locator('#arenaSubmit').click();
+ assert.match(await page.locator('#arenaFeedback').textContent(),/revise and try again/);
+ await page.locator('#arenaAnswer').fill('previous release');
+ await page.locator('#arenaSubmit').click();
+ await page.getByRole('button',{name:'View investigation report',exact:true}).click();
+ assert.equal(await page.locator('#arena .metric').textContent(),'100%');
+ assert.match(await page.locator('#arenaFinalResults').textContent(),/Assisted selection/);
  await page.locator('.vi-node').first().click();
  assert.match(await page.locator('#graphInspector').textContent(),/Line 1/);
  await page.getByRole('button',{name:'Evidence map',exact:true}).click();
