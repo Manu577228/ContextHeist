@@ -63,7 +63,7 @@ Operational procedures are documented in the engineering runbook.
 2. Capture the Repair Studio baseline before editing the notes. Optionally save the original snapshot with cloud consent.
 3. Append the synthetic clarifications. Do not alter the evidence contract.
 4. Run evaluation and retest the repair comparison: expect 12/12 matched, +50 percentage points, six recovered, six retained, zero regressed and zero unresolved.
-5. Rebuild the graph and inspect the evidence nodes. Start a fresh Blind Challenge Arena snapshot. Provide each required answer and select a semantically relevant source line; line numbers depend on formatting.
+5. Rebuild the graph and inspect the evidence nodes. Start a fresh Blind Challenge Arena snapshot. Provide each required answer and click **Verify response** to automatically match a source line. Review it for semantic relevance; manually choose a better source if needed. Incorrect responses remain editable, and missing evidence cannot pass. Line numbers depend on formatting.
 6. Optionally run AI Detective after consenting. Review every finding and treat exact quotations as provenance, not proof of correctness.
 7. Save the repaired snapshot with cloud consent, and reload history. If both snapshots were saved in that order, the intended coverage comparison is +50 percentage points.
 
