@@ -1,0 +1,53 @@
+
+/* Visual Intelligence Edition: progressive enhancement of existing workspace */
+:root{--background:#080b10;--surface:#10151d;--elevated:#151c26;--muted:#a5b2c1;--border:#283442;--border-hover:#516773;--glass:#17212a;--accent:#7ce9ce;--gap-color:#ffbb78;--font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Manrope",system-ui,sans-serif}
+body{background:#080b10;color:#f3f6f8}
+.ambient{background:radial-gradient(ellipse at 70% 5%,#142b2c 0,transparent 45%),#080b10}
+.ambient:before{background:#5ce5bf12}
+.sidebar{background:#0c1118;border-color:#263440;border-radius:18px;overflow-y:auto}
+.sidebar .brand{letter-spacing:-.7px}.logo{background:#14352f;border-color:#376a60;color:var(--accent)}
+.nav-link{color:#9caab9;font-size:12px}.nav-link.active{background:#17332f;border-color:#31584e;color:#b4f6e5}.nav-link.active:before{background:var(--accent);box-shadow:0 0 10px #7ce9ce80}
+.topbar{background:#10161e;border-color:#273541;min-height:58px;border-radius:12px}
+.status-pill{color:#a9e9d7}.signal-dot{background:var(--accent);box-shadow:0 0 12px #7ce9ce80}
+.workspace{max-width:1920px}.hero.vi-hero{padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center;overflow:hidden;border:1px solid #31454c;border-radius:22px;margin:22px 0;background:radial-gradient(ellipse at 85% 30%,#183931,transparent 65%),#10161e;min-height:410px;position:relative}
+.vi-copy{padding:clamp(24px,4vw,54px);position:relative;z-index:1}
+.vi-copy .eyebrow,.panel .eyebrow{color:#9ecbbf;letter-spacing:.13em}
+.vi-copy h1{font-size:clamp(38px,4.7vw,74px);line-height:1.01;color:#f7f8f2;letter-spacing:-.06em;background:none;margin:22px 0}
+.vi-copy h1 em{font-style:normal;color:var(--accent)}.vi-copy p{max-width:480px!important;font-size:15px;color:#bac8cc}
+.vi-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.vi-cta a,.vi-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#081710;background:#9cebd5;border:1px solid #9cebd5;border-radius:9px;padding:11px 15px;font-weight:800;font-size:12px;line-height:1.5}
+.vi-cta a.vi-secondary{background:#0e171c;color:#d3e3e7;border-color:#46615d}
+.vi-stage{position:relative;min-width:0;min-height:350px;padding:18px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.vi-stage canvas{display:block;width:100%;height:300px;touch-action:pan-y}
+.vi-stage-label{position:absolute;top:22px;left:22px;color:#a6b7bd;font:10px/1.5 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}
+.vi-stage-caption{font:10px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#a8c1bb;text-align:center}
+.vi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.vi-stat{padding:18px 20px;border:1px solid #293943;border-radius:14px;background:linear-gradient(145deg,#14202a,#0e151d);min-width:0}
+.vi-stat small{display:block;font-size:10px;letter-spacing:.12em;color:#9fb1bd;font-weight:800;text-transform:uppercase}
+.vi-stat strong{display:block;font:600 clamp(28px,3vw,42px)/1.2 var(--font-display);letter-spacing:-.04em;margin-top:8px;font-variant-numeric:tabular-nums}
+.vi-stat:nth-child(2) strong{color:var(--accent)}.vi-stat:nth-child(3) strong{color:var(--gap-color)}
+.vi-stat span{font-size:11px;color:#a1aeb9}
+.panel{background:linear-gradient(145deg,#141c26,#10161e);border:1px solid #2a3745;border-radius:16px;box-shadow:0 12px 32px #0003,inset 0 1px #ffffff07}
+.panel:hover{border-color:#435562}.panel h2{color:#edf3f4;font-size:21px}.icon-tile{background:#1b2d32;border-color:#35535a;color:#a9e9d7}
+input:not([type=checkbox]),textarea,select{background:#090f16;border-color:#344452;color:#edf3f4;border-radius:9px}input:not([type=checkbox]):focus,textarea:focus{border-color:#7ce9ce;box-shadow:0 0 0 3px #7ce9ce17}
+button:not(.secondary):not(.source-line):not(.demo-close):not(.vi-mode):not(.command-item):not(.vi-node){background:#9cebd5;color:#081710;border-color:#9cebd5;box-shadow:none}
+button.secondary{background:#14202a;color:#dae6e9;border-color:#3b4d58}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#a5f6dc}
+.pass{color:var(--accent)!important}.fail{color:var(--gap-color)!important}.bar{background:linear-gradient(90deg,#3aab98,#9cebd5)!important}
+.case,.vault-stat,.repair-stat,.arena-surface,.vault-record,.repair-change,.graph-inspector{background:#0b121a;border-color:#2b3a47}
+.graph-shell{background:radial-gradient(ellipse at center,#172c30,#0a1018 72%);border-color:#354952}
+.graph-edge.verified{stroke:#83e6c8}.graph-edge.missing{stroke:#ffbb78}
+.vi-graph-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.vi-mode,.vi-node{background:#101a23;color:#c5d5db;border:1px solid #3c505a;border-radius:8px;padding:8px 12px;font-weight:700;font-size:12px;box-shadow:none}
+.vi-mode[aria-pressed=true],.vi-node[aria-pressed=true]{background:#1b3e37;border-color:#7ce9ce;color:#d5ffef}
+.vi-spatial{border:1px solid #334b54;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#142d30,#080f17 72%);position:relative}
+.vi-spatial canvas{display:block;width:100%;height:410px;touch-action:pan-y;cursor:grab}.vi-spatial canvas:active{cursor:grabbing}
+.vi-spatial-hud{position:absolute;top:14px;left:15px;pointer-events:none;font:10px/1.7 ui-monospace,monospace;color:#a3c5bd;letter-spacing:.12em}
+.vi-node-list{display:flex;gap:7px;flex-wrap:wrap;padding:12px;border-top:1px solid #30444a;background:#0e171e}.vi-node{padding:6px 9px}.vi-node[data-match=false]{border-style:dashed;color:#ffc88d}.vi-node[data-match=true]{color:#a9ead8}
+.vi-spatial[hidden],.graph-shell[hidden]{display:none!important}
+.vi-help{font-size:11px;color:#a5b2c1;margin-left:auto}
+#guidedDemo{background:radial-gradient(ellipse at 90% 30%,#173a34,transparent 55%),#101820;border-color:#304b4d}
+@media(max-width:1100px){.hero.vi-hero{grid-template-columns:1fr 0.9fr}.vi-copy h1{font-size:clamp(36px,5vw,56px)}}
+@media(max-width:900px){.hero.vi-hero{grid-template-columns:1fr}.vi-stage{min-height:270px}.vi-stage canvas{height:260px}.vi-copy{padding-bottom:8px}}
+@media(max-width:600px){.vi-stats{gap:7px}.vi-stat{padding:11px 8px}.vi-stat small{font-size:9px;letter-spacing:.03em}.vi-stat span{font-size:10px}.vi-stage{padding:8px}.vi-spatial canvas{height:320px}.vi-help{width:100%;margin:0}.hero.vi-hero{margin-top:12px}.vi-copy h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.vi-stage canvas,.vi-spatial canvas{scroll-behavior:auto}}
