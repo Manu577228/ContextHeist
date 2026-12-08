@@ -115,7 +115,7 @@ AI findings are not automatically repaired. An explicit human action adds confir
 
 ## Engineering the evidence
 
-<p><img src="docs/assets/contextheist-dossier/evidence-trace.svg" width="100%" alt="Evidence matching trace from requirement through normalization to source line, evidence lab, arena and repair comparison."></p>
+<p><img src="docs/assets/contextheist-dossier/evidence-trace.gif" width="100%" alt="Evidence matching trace from requirement through normalization to source line, evidence lab, arena and repair comparison."></p>
 
 ### 4.1 — A contract, not a vague score
 
@@ -190,7 +190,7 @@ Change in percentage points = 100 × (|R| − |B|) / |U|
 
 ## System architecture
 
-<p><img src="docs/assets/contextheist-dossier/architecture.svg" width="100%" alt="Browser handover branches to local evidence engine, AI Detective and Vault. Detective calls investigate function and AI Gateway; Vault calls vault function and managed PostgreSQL."></p>
+<p><img src="docs/assets/contextheist-dossier/architecture.gif" width="100%" alt="Browser handover branches to local evidence engine, AI Detective and Vault. Detective calls investigate function and AI Gateway; Vault calls vault function and managed PostgreSQL."></p>
 
 *Logical topology. Connections represent the intended component responsibilities, not a captured network trace. The human review and repair loop is in the browser.*
 
