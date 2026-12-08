@@ -19,8 +19,9 @@ try{
   if(await page.locator('body').evaluate(e=>e.classList.contains('signature-edition'))){
    assert.equal(await page.locator('.sig-art').count(),6);
    assert.equal(await page.locator('.sig-about').count(),1);
-   await page.locator('.sig-motion').click();
    assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
+   await page.locator('.sig-motion').click();
+   assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'on');
    await page.locator('.sig-motion').click();
   }
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
