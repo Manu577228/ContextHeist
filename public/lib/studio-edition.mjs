@@ -12,7 +12,7 @@ function mount(){
  const nav=el('nav','studio-header-links');nav.setAttribute('aria-label','Main website');
  [['Home','#overview'],['Process','#studio-process'],['Workspace','#studio-tools'],['Vault','#vault']].forEach(([name,hash],i)=>{const a=anchor(name,hash);a.append(el('small','','0'+(i+1)));nav.append(a)});
  top.prepend(brand,nav);
- const menu=el('button','studio-menu','Menu');menu.type='button';sidebar.id='studio-menu-panel';menu.setAttribute('aria-controls',sidebar.id);menu.setAttribute('aria-expanded','false');top.append(menu);sidebar.hidden=true;
+ const menu=el('button','studio-menu','Menu +');menu.type='button';sidebar.id='studio-menu-panel';menu.setAttribute('aria-controls',sidebar.id);menu.setAttribute('aria-expanded','false');top.append(menu);sidebar.hidden=true;
  function open(v){sidebar.hidden=!v;menu.setAttribute('aria-expanded',String(v));menu.textContent=v?'Close ×':'Menu +';}
  menu.onclick=()=>open(sidebar.hidden);
  sidebar.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});

@@ -69,6 +69,7 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){last=0;request()}else if(frame){cancelAnimationFrame(frame);frame=0}},{threshold:0.01});observer.observe(canvas);
   new ResizeObserver(request).observe(canvas);
   document.addEventListener('contextheist:theme',()=>{sceneTheme();request()});
+  if(hero)document.addEventListener('contextheist:motion',e=>{paused=Boolean(e.detail?.paused);request()});
   reduced.addEventListener?.('change',()=>{paused=reduced.matches;request()});
   if(!hero){
     canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY};moved=false;canvas.setPointerCapture(e.pointerId)});

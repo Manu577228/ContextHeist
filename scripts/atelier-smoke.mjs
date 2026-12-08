@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true,...(process.env.ATELIER_BROWSER?{executablePath:process.env.ATELIER_BROWSER}:{})});
 try{
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  const errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('dialog',d=>d.accept());
@@ -16,6 +16,14 @@ try{
  assert.equal(await page.locator('.atelier-card').count(),6);
  if(await page.locator('body').evaluate(e=>e.classList.contains('studio-edition'))){
   assert.equal(await page.locator('.studio-brand').count(),1);
+  if(await page.locator('body').evaluate(e=>e.classList.contains('signature-edition'))){
+   assert.equal(await page.locator('.sig-art').count(),6);
+   assert.equal(await page.locator('.sig-about').count(),1);
+   assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
+   await page.locator('.sig-motion').click();
+   assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'on');
+   await page.locator('.sig-motion').click();
+  }
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
   await page.getByRole('button',{name:'Menu +',exact:true}).click();
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),true);
@@ -28,8 +36,10 @@ try{
  }
  assert.equal(await page.locator('.atelier-rail a').count(),6);
  for(const a of await page.locator('.atelier-rail a').all()){const hash=await a.getAttribute('href');assert.equal(await page.locator(hash).count(),1,hash)}
+ await page.screenshot({path:'atelier-signature-light.png',fullPage:false});
  await page.locator('#atelier-theme-toggle').click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.screenshot({path:'atelier-signature-dark.png',fullPage:false});
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -47,6 +57,25 @@ try{
  await page.waitForFunction(()=>document.querySelector('.vi-stat strong').textContent==='100%');
  assert.equal(await page.locator('#score').textContent(),'2/2');
  assert.match(await page.locator('#repairDelta').textContent(),/\+50 pp/);
+ // Regression: a correct answer must never silently become a failed attempt for missing citation.
+ await page.locator('#arenaStart').click();
+ await page.locator('#arenaAnswer').fill('staging');
+ await page.locator('#arenaSubmit').click();
+ assert.match(await page.locator('#citationStatus').textContent(),/No attempt has been recorded/);
+ assert.equal(await page.locator('#arenaAnswer').isEnabled(),true);
+ await page.locator('#arenaFindCitation').click();
+ assert.match(await page.locator('#arenaSelected').textContent(),/Selected line 1/);
+ await page.locator('#arenaSubmit').click();
+ await page.getByRole('button',{name:'Next question →',exact:true}).click();
+ await page.locator('#arenaAnswer').fill('wrong answer');
+ await page.locator('#arena .source-line').nth(1).click();
+ await page.locator('#arenaSubmit').click();
+ assert.match(await page.locator('#arenaFeedback').textContent(),/revise and try again/);
+ await page.locator('#arenaAnswer').fill('previous release');
+ await page.locator('#arenaSubmit').click();
+ await page.getByRole('button',{name:'View investigation report',exact:true}).click();
+ assert.equal(await page.locator('#arena .metric').textContent(),'100%');
+ assert.match(await page.locator('#arenaFinalResults').textContent(),/Assisted selection/);
  await page.locator('.vi-node').first().click();
  assert.match(await page.locator('#graphInspector').textContent(),/Line 1/);
  await page.getByRole('button',{name:'Evidence map',exact:true}).click();
