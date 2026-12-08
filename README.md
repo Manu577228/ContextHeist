@@ -15,8 +15,9 @@
 
 <p align="center"><a href="#the-experience">Judge walkthrough</a> · <a href="#engineering-the-evidence">Algorithms</a> · <a href="#system-architecture">Architecture</a> · <a href="#the-engineering-record">Engineering evidence</a> · <a href="#run-it-inspect-it-extend-it">Developer setup</a></p>
 
-<p align="center"><a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link"><img src="docs/assets/contextheist-dossier/product-demo.svg" width="100%" alt="Complete ContextHeist Demo Video — watch the 4K cinematic product walkthrough on Google Drive"></a></p>
-<p align="center"><sub><b>OFFICIAL PRODUCT WALKTHROUGH</b> · 02:30 · 4K UHD · Narrated with italic subtitles · <a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link">Watch on Google Drive</a></sub></p>
+<p align="center"><a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link"><img src="docs/assets/contextheist-dossier/product-demo.svg" width="100%" alt="ContextHeist — Original Product Walkthrough | Netlify Unwrapped 2026 | 4K UHD"></a></p>
+<p align="center"><sub><b>ORIGINAL PRODUCT WALKTHROUGH / NETLIFY UNWRAPPED 2026</b> · 02:30 · 4K UHD · Narrated with italic subtitles · <a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link">Watch on Google Drive</a></sub></p>
+<p align="center"><sub>Original submission-era walkthrough. The live workspace includes subsequent Signature Edition interface refinements and automatic Arena citation matching; the core investigation workflow remains the same.</sub></p>
 
 ---
 
@@ -36,7 +37,7 @@ ContextHeist makes that gap inspectable. Define what should be known, find suppo
 | :--- | :--- |
 | Notes are the deliverable | Notes are the starting point of an investigation |
 | Completeness is assumed | Coverage is measured against explicit requirements |
-| Answers may be unsupported | Answers are challenged with a selected source line |
+| Answers may be unsupported | Answers are verified against a real source line, automatically matched or manually selected |
 | AI advice may be accepted uncritically | AI findings are advisory and quotations are checked |
 | Repairs overwrite history | A fixed baseline enables comparison; snapshots can be saved |
 
@@ -53,7 +54,7 @@ ContextHeist makes that gap inspectable. Define what should be known, find suppo
 | **Handover Studio** | Capture a title, notes and a contract of 1–30 required phrases. |
 | **Evidence Lab & Verification Report** | Evaluate coverage, show supporting lines, compare the current result with a baseline and export a report. |
 | **AI Context Detective** | Use semantic analysis to surface ambiguities, ownership issues, dependencies and clarification questions. |
-| **Blind Challenge Arena** | Require an answer and selected source evidence against a captured note snapshot. |
+| **Blind Challenge Arena** | Verify answers and automatically match supporting source lines against a captured note snapshot; manual selection remains available. |
 | **Knowledge Intelligence Graph** | Connect requirements to the document and expose unsupported nodes. |
 | **Repair Intelligence Studio** | Retest repaired notes against a fixed contract; distinguish recovered, retained, regressed and unresolved requirements. |
 | **Intelligence Vault** | Save, restore, compare, export and delete workspace-scoped investigation snapshots. |
@@ -69,7 +70,7 @@ ContextHeist makes that gap inspectable. Define what should be known, find suppo
 | 00:15–00:30 | Inspect the Evidence Lab and graph | Required phrases and their source connections |
 | 00:30–00:50 | Capture a baseline and add confirmed clarifications | Keep the evidence contract unchanged |
 | 00:50–01:05 | Retest the repaired notes | Coverage change and regressions |
-| 01:05–01:20 | Open the Blind Challenge Arena | Provide an answer and select its supporting line |
+| 01:05–01:20 | Open the Blind Challenge Arena | Enter an answer, click Verify response, and review the automatically matched source |
 | 01:20–01:30 | Save a non-sensitive snapshot, then reload history | Netlify Database persistence |
 
 The guided case is designed to work without AI credits. For a separate live semantic demonstration, consent to AI processing and run the Detective on synthetic notes. AI output can vary, so review the findings rather than promising a particular response.
@@ -138,7 +139,26 @@ The engine normalizes whitespace and case. It rejects malformed or empty contrac
 
 ### 4.2 — Answer plus evidence
 
-The Blind Challenge Arena uses an investigation snapshot, not a changing editor. A response must satisfy the expected answer and the selected supporting source. A correct answer alone does not pass the test. Use **Insufficient context** when the answer cannot be established from the captured evidence.
+The Blind Challenge Arena uses an investigation snapshot, not a changing editor. A response passes only when both the answer and an actual source line contain the normalized required phrase.
+
+**Updated workflow — 8 December 2026**
+
+1. Start an investigation after updating the handover notes and running the evidence challenge.
+2. Enter an answer and click **Verify response**. If no source was manually selected, the Arena searches the captured notes for a matching line and attaches it automatically.
+3. Review the answer and citation results, then continue to the next question. Manual source selection and the optional citation-preview button remain available.
+4. If the answer or source does not match, revise it without recording a failed attempt, explicitly record an unverified response, or choose **Insufficient context**.
+5. Review the final answer-match, citation-match and fully verified counts. Export attempts to inspect the chosen line numbers and assisted-selection flags.
+
+If the notes or contract change, restart the investigation to capture a fresh snapshot. Automatic citations never manufacture missing evidence, override a manually selected source, or certify semantic correctness.
+
+| Friday release question (fictional) | Required answer |
+| :--- | :--- |
+| Which pipeline should I run? | `approved release pipeline` |
+| Which staging URL should I test? | `https://staging.example.com` |
+| Who is the release approver? | `Morgan Lee` |
+| How do I roll back? | `restore the previous deployment` |
+
+With these phrases in the handover notes, the browser regression test verifies all four responses without manual citation clicks. The resulting 100% is a literal contract score, not an independent assessment of operational competence.
 
 ### 4.3 — Citation integrity
 
@@ -199,7 +219,7 @@ Change in percentage points = 100 × (|R| − |B|) / |U|
 | Layer | Implementation |
 | :--- | :--- |
 | Client | HTML5, CSS3, JavaScript ES modules |
-| Design | Custom monochrome glassmorphism, animated SVG, responsive layouts |
+| Design | Signature Edition: editorial typography, white-first light/dark themes, original animated SVG artwork, spatial evidence visualization and responsive layouts |
 | Local intelligence | Deterministic evidence matching and fixed-contract comparison |
 | Server boundary | Netlify Functions |
 | Semantic provider | Netlify AI Gateway, configured GPT-4o mini |
@@ -266,17 +286,32 @@ Vault requests use the workspace token header `X-Workspace-Token`. Do not publis
 | Phoenix evidence coverage | 6/12 → 12/12 | Application Verification Report |
 | Phoenix graph | 12/12 requirements matched | Application output |
 | Phoenix cloud history | One snapshot; 100% latest coverage | Application output |
-| Browser challenge | Developer reported working | Full final per-question result not supplied |
+| Browser challenge (6 Dec) | Developer reported working | Historical checkpoint; see the updated regression record below |
 | Latest saved AI association | No matching AI investigation available | Latest application output |
 | Latest Repair Studio comparison | Retest required after workspace change | Latest application output |
 
 Production checkpoint: [deployed application](https://contextheist-labs.netlify.app) · [deployment-specific URL](https://6b151fa6d155dc2256089532--contextheist-labs.netlify.app)
 
+### 8 December 2026 — Signature Edition and Arena verification update
+
+| Check | Recorded result |
+| :--- | :--- |
+| Existing automated regression suite | Passed |
+| Browser integration smoke | Passed |
+| Friday release Arena with automatic citations | 4/4 verified in automated browser test |
+| Incorrect answer | Remains unverified and editable |
+| Incorrect manually selected citation | Remains unverified until corrected |
+| Live application | Developer reported the updated workflow working |
+
+[GitHub Actions verification run](https://github.com/Manu577228/ContextHeist/actions/runs/48045054656) · [Arena implementation](public/components/arena.mjs) · [Browser regression script](scripts/atelier-smoke.mjs) · [Verification commit](https://github.com/Manu577228/ContextHeist/commit/f1895e688eeebb03369a4e0cda470ef722278013)
+
+The browser test uses mocked AI and Vault transport; it does not independently verify production AI or database services. The automated 4/4 Friday release result is distinct from the historical 12/12 Phoenix evidence coverage.
+
 ### What the tests cover
 
 - Baseline evaluation, repaired sample coverage, case and whitespace normalization.
 - Malformed contracts, blank requirements and invalid investigation input.
-- Answer validation requiring source evidence.
+- Answer validation requiring source evidence, automatic citation matching, explicit manual selection, editable failures, and the four-question Friday release browser regression.
 - Invented quotations, wrong source lines, out-of-range citations and malformed AI results.
 - Source association and invalidation when notes or contracts change.
 - Saved quotation validation and duplicate citation handling.
@@ -289,7 +324,7 @@ Production checkpoint: [deployed application](https://contextheist-labs.netlify.
 - Phrase matches may be unrelated, negated or misleading. The model can hallucinate or overlook a requirement. Exact citation matching does not verify entailment.
 - Browser-token scoping is not full enterprise authentication, authorization or recovery. Client-submitted statistics and AI provenance are not independently authenticated.
 - Endpoint rate-limit enforcement and concurrent quota behavior have not been independently established. The saved-record cap is not a concurrency guarantee.
-- The latest supplied application state did not establish a completed 12/12 Arena score or a fresh Repair Studio comparison. The Verification Report's observed 6/12 → 12/12 result is a separate measurement.
+- The automated Friday release Arena achieved 4/4 with automatic citation matching. A completed 12/12 Phoenix Arena score and fresh Phoenix Repair Studio comparison have not been established; the observed 6/12 → 12/12 Verification Report measures a separate property.
 - Local AI access previously returned HTTP 403; production AI access succeeded. Local service integration depends on the developer's Netlify configuration.
 - No claim is made about autonomous remediation, actual incident recovery times, organization-wide outcomes or production-grade security.
 

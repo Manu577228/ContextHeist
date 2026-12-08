@@ -24,6 +24,7 @@ import { icon } from '../lib/icons.mjs';
 import {
   readWorkspace,
   verifyAttempt,
+  matchingEvidence,
   element
 } from '../lib/evidence.mjs';
 
@@ -39,7 +40,7 @@ export function mountArena(container) {
             </span>
             Blind Challenge Arena
           </h2>
-          <p>Prove that the available context is sufficient.</p>
+          <p>Answer each question. Verify against the handover notes with automatic or manual citations.</p>
         </div>
 
         <button id="arenaStart">
@@ -64,6 +65,21 @@ export function mountArena(container) {
   let index = 0;
   let selected = null;
   let attempts = [];
+
+  function isStale() {
+    if (!session) return false;
+    try {
+      const current = readWorkspace();
+      return current.title !== session.title || current.notes !== session.notes ||
+        JSON.stringify(current.checks) !== JSON.stringify(session.checks);
+    } catch { return true; }
+  }
+
+  function checkStale() {
+    if (!isStale()) return false;
+    message.textContent = 'Workspace changed. Restart investigation to use the latest notes and requirements.';
+    return true;
+  }
 
   function finish() {
     const passed = attempts.filter(item => item.passed).length;
@@ -105,6 +121,15 @@ export function mountArena(container) {
     `;
 
     const results = body.querySelector('#arenaFinalResults');
+    const answerCount = attempts.filter(a => a.answerCorrect).length;
+    const citationCount = attempts.filter(a => a.citationCorrect).length;
+    const summary = element('div', 'arena-score-breakdown');
+    for (const [label, value] of [['Answers matched', answerCount], ['Citations matched', citationCount], ['Fully verified', passed]]) {
+      const stat = element('div', 'arena-score-stat');
+      stat.append(element('strong', '', value + '/' + session.checks.length), element('span', '', label));
+      summary.append(stat);
+    }
+    results.before(summary);
 
     attempts.forEach(attempt => {
       const card = element('div', 'case');
@@ -116,15 +141,20 @@ export function mountArena(container) {
           'small',
           attempt.passed
             ? '✓ Answer and citation verified'
-            : '⊘ Response not fully supported'
+            : attempt.skipped ? 'Insufficient context selected' : '⊘ Response not fully supported'
         )
       );
 
+      card.append(element('p', 'small',
+        'Answer: ' + (attempt.answerCorrect ? 'Matched' : 'Not matched') +
+        ' · Citation: ' + (attempt.citationCorrect ? 'Matched' : attempt.citation == null ? 'Not selected' : 'Not matched') + (attempt.assisted ? ' · Assisted selection' : '')));
       results.append(card);
     });
 
-    message.textContent =
-      'Completed. Improve the notes and start a new investigation.';
+    message.textContent = passed === session.checks.length
+      ? 'All responses and supporting source lines verified under the current evidence contract.'
+      : 'Review the answer and citation results below. Retry using the current notes, or clarify missing evidence in Handover Studio.';
+    checkStale();
 
     body.querySelector('#arenaRetry').onclick = begin;
 
@@ -166,6 +196,7 @@ export function mountArena(container) {
 
           <div class="arena-question"></div>
 
+          <div class="arena-instructions"><strong>1. Answer the question</strong><span>2. Click Verify response — evidence is matched automatically</span><span>3. Review the result and continue</span></div>
           <label for="arenaAnswer">YOUR RESPONSE</label>
 
           <textarea
@@ -175,7 +206,7 @@ export function mountArena(container) {
           ></textarea>
 
           <p id="citationStatus" class="small" aria-live="polite">
-            No supporting source selected.
+            Ready to verify. A matching source will be selected automatically unless you choose one manually.
           </p>
 
           <div class="actions">
@@ -196,7 +227,11 @@ export function mountArena(container) {
             AVAILABLE SOURCE EVIDENCE
           </div>
 
+          <p class="small">Choose a line manually if you prefer. Otherwise Verify response selects a matching line when available.</p>
+          <div class="arena-selected" id="arenaSelected" aria-live="polite">No citation selected.</div>
           <div class="source-viewer"></div>
+          <button type="button" class="secondary" id="arenaFindCitation">Find matching source for my response</button>
+          <p class="small">Preview a matching citation before verifying, or simply click Verify response. Automatic citations are identified in the report.</p>
         </div>
       </div>
     `;
@@ -215,6 +250,9 @@ export function mountArena(container) {
 
     const sources = body.querySelector('.source-viewer');
     const status = body.querySelector('#citationStatus');
+    const selectedPreview = body.querySelector('#arenaSelected');
+    let assisted = false;
+    const buttonsByLine = new Map();
 
     session.lines.forEach(line => {
       const button = element('button', 'source-line');
@@ -232,6 +270,7 @@ export function mountArena(container) {
 
       button.onclick = () => {
         selected = line;
+        assisted = false;
 
         sources.querySelectorAll('button').forEach(item => {
           item.classList.remove('selected');
@@ -241,9 +280,12 @@ export function mountArena(container) {
         button.classList.add('selected');
         button.setAttribute('aria-pressed', 'true');
 
-        status.textContent = `Source line ${line.number} selected.`;
+        status.textContent = `Source line ${line.number} selected. You can now verify your response.`;
+        status.classList.remove('arena-warning');
+        selectedPreview.textContent = 'Selected line ' + line.number + ': ' + line.text;
       };
 
+      buttonsByLine.set(line.number, button);
       sources.append(button);
     });
 
@@ -251,10 +293,34 @@ export function mountArena(container) {
       sources.textContent = 'No handover evidence is available.';
     }
 
+    function findCitation(answer, preview = false) {
+      if (checkStale()) return false;
+      if (!answer) {
+        status.textContent = 'Enter your answer before finding a source.';
+        status.classList.add('arena-warning');
+        body.querySelector('#arenaAnswer').focus();
+        return false;
+      }
+      const match = matchingEvidence(session.lines, question.expected)
+        .find(line => verifyAttempt(answer, question.expected, line).passed);
+      if (!match) {
+        status.textContent = 'No source supports both this response and the required phrase. Review your answer or repair the notes.';
+        status.classList.add('arena-warning');
+        return false;
+      }
+      const button = buttonsByLine.get(match.number);
+      button.click();
+      assisted = true;
+      if (preview) button.scrollIntoView({block:'nearest', behavior:'instant'});
+      status.textContent = 'Matching source line ' + match.number + ' selected automatically.';
+      return true;
+    }
+    body.querySelector('#arenaFindCitation').onclick = () => findCitation(body.querySelector('#arenaAnswer').value.trim(), true);
+
     let submitted = false;
 
     function submit(skipped = false) {
-      if (submitted) return;
+      if (submitted || checkStale()) return;
 
       const answer = body.querySelector('#arenaAnswer').value.trim();
 
@@ -263,7 +329,7 @@ export function mountArena(container) {
         return;
       }
 
-      submitted = true;
+      if (!skipped && !selected) findCitation(answer);
 
       const outcome = skipped
         ? {
@@ -273,17 +339,44 @@ export function mountArena(container) {
           }
         : verifyAttempt(answer, question.expected, selected);
 
+      const feedback = body.querySelector('#arenaFeedback');
+      feedback.replaceChildren();
+      if (!skipped && !outcome.passed) {
+        feedback.className = 'arena-feedback unverified';
+        feedback.append(element('strong', '', 'Not verified — revise and try again'),
+          element('p', 'small',
+            'Answer match: ' + (outcome.answerCorrect ? 'Yes' : 'No') +
+            '. Supporting citation: ' + (outcome.citationCorrect ? 'Yes' : 'No') +
+            '. No attempt has been recorded. Correct your response or choose another source.'));
+        const finishUnverified = element('button', 'secondary', 'Record unverified response');
+        finishUnverified.type = 'button';
+        finishUnverified.onclick = () => commitOutcome(outcome, answer, false);
+        feedback.append(finishUnverified);
+        return;
+      }
+      commitOutcome(outcome, answer, skipped);
+    }
+
+    function commitOutcome(outcome, answer, skipped) {
+      if (submitted || checkStale()) return;
+      if (!skipped) {
+        answer = body.querySelector('#arenaAnswer').value.trim();
+        outcome = verifyAttempt(answer, question.expected, selected);
+      }
+      submitted = true;
       attempts.push({
         question: question.question,
         answer,
         citation: selected?.number ?? null,
         skipped,
+        assisted: !skipped && assisted,
         ...outcome
       });
 
       body.querySelector('#arenaAnswer').disabled = true;
       body.querySelector('#arenaSubmit').disabled = true;
       body.querySelector('#arenaSkip').disabled = true;
+      body.querySelector('#arenaFindCitation').disabled = true;
 
       sources.querySelectorAll('button').forEach(button => {
         button.disabled = true;
@@ -291,6 +384,7 @@ export function mountArena(container) {
 
       const feedback = body.querySelector('#arenaFeedback');
 
+      feedback.replaceChildren();
       feedback.className = outcome.passed
         ? 'arena-feedback'
         : 'arena-feedback unverified';
@@ -307,7 +401,8 @@ export function mountArena(container) {
           skipped
             ? 'You marked this task as lacking sufficient context.'
             : `Answer match: ${outcome.answerCorrect ? 'Yes' : 'No'}. ` +
-              `Supporting citation: ${outcome.citationCorrect ? 'Yes' : 'No'}.`
+              `Supporting citation: ${outcome.citationCorrect ? 'Yes' : 'No'}.` +
+              (assisted ? ' Source line ' + selected.number + ' matched automatically.' : '')
         )
       );
 
@@ -352,5 +447,8 @@ export function mountArena(container) {
     }
   }
 
+  for (const id of ['title','notes','checks']) {
+    document.getElementById(id)?.addEventListener('input', () => { if (session) checkStale(); });
+  }
   start.onclick = begin;
 }

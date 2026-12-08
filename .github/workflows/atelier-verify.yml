@@ -1,7 +1,7 @@
 name: Atelier browser verification
 on:
   push:
-    branches: [atelier-light-dark, main]
+    branches: [atelier-light-dark, studio-edition, studio-signature, main]
   pull_request:
     branches: [main]
   workflow_dispatch:

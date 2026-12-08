@@ -1,0 +1,79 @@
+
+/* ContextHeist Signature. Original artwork; editorial layout, functional tools. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--sig-paper:#fff;--sig-ink:#141414;--sig-line:#d8d8d4;--sig-accent:#c4ef67}
+:root[data-theme=dark]{--sig-paper:#111;--sig-ink:#f7f6f2;--sig-line:#414141}
+body.signature-edition{--studio-paper:var(--sig-paper);--studio-ink:var(--sig-ink);--studio-rule:var(--sig-line);--studio-type:'Space Grotesk','Archivo',Arial,sans-serif;--studio-green:var(--sig-accent)}
+.signature-edition .workspace{max-width:1920px}
+.signature-edition .topbar{min-height:80px}
+.signature-edition .studio-brand{font-size:26px;font-weight:700;letter-spacing:-.095em}
+.signature-edition .studio-brand-mark{border-radius:0;background:transparent;color:var(--sig-ink);font-size:27px}
+.signature-edition .studio-header-links a{font-size:13px;font-weight:600}
+.signature-edition .studio-menu{min-width:80px}
+.signature-edition .studio-masthead{margin:20px 0 10px}
+.sig-wordmark{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--sig-line);padding:5px 0 17px;margin:0 0 20px;overflow:hidden}
+.sig-wordmark strong{font:900 clamp(40px,12.45vw,220px)/.78 'Archivo Black','Archivo',sans-serif;letter-spacing:-.105em;color:var(--sig-ink);white-space:nowrap}
+.sig-wordmark sup{font:600 clamp(10px,1.5vw,20px) var(--studio-mono);color:var(--sig-ink);align-self:flex-start}
+.signature-edition .hero.vi-hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);margin-bottom:24px}
+.signature-edition .vi-copy h1{font:700 clamp(44px,6.3vw,104px)/.92 var(--studio-type);letter-spacing:-.085em;margin:18px 0 24px}
+.signature-edition .vi-copy h1 em{font-weight:700}
+.signature-edition .vi-copy h1 em:after{height:.1em;bottom:-.07em}
+.signature-edition .vi-stage{min-height:clamp(320px,36vw,560px);background:#f0f2ec;border-color:var(--sig-line);padding:16px}
+.signature-edition .vi-stage canvas{height:clamp(290px,31vw,480px)}
+.signature-edition .vi-stage::before{background:radial-gradient(#1517101d 1px,transparent 1px);background-size:18px 18px}
+.signature-edition .vi-stage-label,.signature-edition .vi-stage-caption,.signature-edition .studio-art-caption{color:#1b241a}
+:root[data-theme=dark] .signature-edition .vi-stage{background:#183427}
+:root[data-theme=dark] .signature-edition .vi-stage-label,:root[data-theme=dark] .signature-edition .vi-stage-caption,:root[data-theme=dark] .signature-edition .studio-art-caption{color:#e8f3dc}
+.sig-motion{position:absolute;z-index:3;right:12px;bottom:12px;background:var(--sig-paper)!important;color:var(--sig-ink)!important;border:1px solid var(--sig-line)!important;box-shadow:none!important;border-radius:0!important;font:500 10px var(--studio-mono);min-height:30px;padding:6px 9px}
+.sig-about{display:grid;grid-template-columns:minmax(120px,.35fr) minmax(0,1.65fr);gap:20px;border-bottom:1px solid var(--sig-line);padding:clamp(35px,6vw,100px) 0}
+.sig-about-index{font:400 11px var(--studio-mono);color:var(--muted)}
+.sig-about h2{font:600 clamp(30px,5.3vw,83px)/1.04 var(--studio-type);letter-spacing:-.065em;margin:0;display:block;max-width:1170px}
+.sig-about h2 em{font-style:normal;color:var(--muted)}
+.sig-about a{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--sig-ink);text-underline-offset:5px}
+.signature-edition .studio-section-intro{padding-top:76px}
+.signature-edition .atelier-bento{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
+.signature-edition .atelier-card{grid-column:span 6;min-height:0;padding:0;background:transparent!important;color:var(--sig-ink)!important;border:0;overflow:visible}
+.signature-edition .atelier-card:nth-child(3),.signature-edition .atelier-card:nth-child(6){grid-column:span 7}
+.signature-edition .atelier-card:nth-child(4),.signature-edition .atelier-card:nth-child(5){grid-column:span 5}
+.signature-edition .atelier-card::after{display:none}
+.signature-edition .atelier-card-head{order:2;padding:14px 0 7px;align-items:center}
+.signature-edition .atelier-card-icon{width:30px;height:30px}
+.signature-edition .atelier-card h3{font-size:clamp(16px,2vw,27px);line-height:1.05}
+.signature-edition .atelier-card p{font-size:12px}
+.signature-edition .atelier-card-visual{order:3;padding:0 0 10px;min-height:0;align-items:center}
+.signature-edition .atelier-card-value{font:700 clamp(26px,3vw,44px)/1 var(--studio-type);letter-spacing:-.06em}
+.signature-edition .atelier-card-visual>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.signature-edition .atelier-card-visual small{font:400 10px var(--studio-mono)}
+.signature-edition .atelier-card-visual>div:last-child{display:none}
+.signature-edition .atelier-card-bottom{order:4;border-color:var(--sig-line);padding:8px 0 12px}
+.sig-art{order:1;position:relative;aspect-ratio:1.48;overflow:hidden;isolation:isolate;background:var(--art-bg);color:var(--art-ink);display:block;border:1px solid #0000000c}
+.sig-art svg{width:100%;height:100%;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.atelier-card:hover .sig-art svg{transform:scale(1.045)}
+.sig-art-tag,.sig-art-no{position:absolute;top:12px;font:500 10px var(--studio-mono);z-index:2;color:inherit}
+.sig-art-tag{left:14px}.sig-art-no{right:14px}
+.sig-art .sig-rotate{transform-box:fill-box;transform-origin:center;animation:sig-turn 25s linear infinite}
+.sig-art .sig-pulse{transform-box:fill-box;transform-origin:center;animation:sig-pulse 5s ease-in-out infinite}
+.sig-art .sig-float{animation:sig-float 5.5s ease-in-out infinite}
+@keyframes sig-turn{to{transform:rotate(360deg)}}
+@keyframes sig-pulse{50%{transform:scale(.92)}}
+@keyframes sig-float{50%{transform:translateY(-10px)}}
+.sig-art[data-stage=ingest]{--art-bg:#c6f16b;--art-ink:#172317}
+.sig-art[data-stage=detect]{--art-bg:#ff5e52;--art-ink:#241410}
+.sig-art[data-stage=investigate]{--art-bg:#184ce4;--art-ink:#fff}
+.sig-art[data-stage=repair]{--art-bg:#f9db48;--art-ink:#1e2115}
+.sig-art[data-stage=verify]{--art-bg:#e9eee6;--art-ink:#1c291c}
+.sig-art[data-stage=vault]{--art-bg:#181818;--art-ink:#f4f4ec}
+.sig-index-list{padding:20px 0 55px;border-top:1px solid var(--sig-line);display:grid;grid-template-columns:.4fr 1fr;gap:20px}
+.sig-index-list>div:first-child{font:400 11px var(--studio-mono);color:var(--muted)}
+.sig-index-list a{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--sig-line);text-decoration:none;color:var(--sig-ink);padding:12px 0;font:600 clamp(18px,2.5vw,36px) var(--studio-type);letter-spacing:-.04em}
+.sig-index-list a small{font:400 10px var(--studio-mono);color:var(--muted)}
+.sig-index-list a b{margin-left:auto;font-size:22px;font-weight:400;transition:transform .2s}
+.sig-index-list a:hover b{transform:translate(3px,-3px)}
+.sig-index-list a:hover{color:var(--blue)}
+.signature-edition #guidedDemo{margin-top:14px}
+.signature-edition .studio-footer strong{font-family:'Archivo Black','Archivo',sans-serif;font-weight:900;letter-spacing:-.11em;font-size:clamp(42px,12vw,180px)}
+.signature-edition .studio-ticker-track{animation-play-state:running}
+body[data-signature-motion=off] .studio-ticker-track,body[data-signature-motion=off] .sig-art *{animation-play-state:paused!important}
+@media(max-width:1000px){.signature-edition .hero.vi-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.sig-wordmark strong{font-size:12.5vw}.signature-edition .topbar{min-height:70px}.signature-edition .studio-header-links{gap:12px}}
+@media(max-width:760px){.signature-edition .topbar{min-height:62px}.signature-edition .studio-brand{font-size:21px}.signature-edition .hero.vi-hero{grid-template-columns:1fr}.signature-edition .vi-copy h1{font-size:clamp(49px,10vw,75px)}.sig-wordmark{padding:7px 0 12px;margin-bottom:10px}.sig-wordmark strong{font-size:12.4vw}.sig-about{grid-template-columns:1fr;gap:12px}.signature-edition .atelier-bento{display:grid;grid-template-columns:1fr;gap:22px}.signature-edition .atelier-card:nth-child(n){grid-column:auto}.signature-edition .studio-section-intro{padding-top:42px}.sig-index-list{grid-template-columns:1fr;gap:8px}.signature-edition .vi-stage{min-height:280px}.signature-edition .vi-stage canvas{height:255px}.sig-motion{bottom:8px;right:8px}.signature-edition .vi-stage-caption{padding-right:70px;text-align:left}.signature-edition .studio-footer strong{font-size:12vw}}
+@media(prefers-reduced-motion:reduce){.sig-art *,.signature-edition .studio-ticker-track{animation:none!important}.sig-art svg{transition:none}}
