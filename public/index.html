@@ -26,7 +26,10 @@
   <meta name="viewport"
         content="width=device-width,initial-scale=1">
 
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+  (()=>{let theme='light';try{const saved=localStorage.getItem('contextheist-theme');if(saved==='dark'||saved==='light')theme=saved}catch{}document.documentElement.dataset.theme=theme;})();
+  </script>
 
   <meta name="description"
         content="ContextHeist — investigate, repair and verify workplace knowledge transfer.">
@@ -47,6 +50,7 @@
 <link rel="stylesheet" href="/styles/refinement.css">
 <link rel="stylesheet" href="/styles/connectors.css">
   <link rel="stylesheet" href="/styles/visual-intelligence.css">
+  <link rel="stylesheet" href="/styles/atelier.css">
 </head>
 
 <body>
@@ -293,5 +297,6 @@
 <script type="module" src="/lib/demo-init.mjs"></script>
 <script type="module" src="/lib/command-init.mjs"></script>
   <script type="module" src="/lib/visual-intelligence.mjs"></script>
+  <script type="module" src="/lib/atelier.mjs"></script>
 </body>
 </html>
