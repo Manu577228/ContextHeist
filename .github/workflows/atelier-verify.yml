@@ -1,0 +1,33 @@
+name: Atelier browser verification
+on:
+  push:
+    branches: [atelier-light-dark, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test tests/*.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser integration smoke
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory public > /tmp/contextheist-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          node scripts/atelier-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atelier-browser-previews
+          path: atelier-*.png
+          if-no-files-found: ignore
