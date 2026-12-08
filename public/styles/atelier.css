@@ -138,3 +138,9 @@ pre:not(:empty){background:var(--glass);border-color:var(--border)}
 #arena .arena-score-stat span{font-size:11px;color:var(--muted)}
 #arena #arenaFinalResults{text-align:left}
 #arena #arenaFindCitation{width:100%;white-space:normal}
+
+/* Keep interactive targets stationary, including while hovering after a theme reload. */
+button:not(:disabled):hover,button:not(:disabled):active{transform:none}
+#atelier-theme-toggle{width:90px;flex:0 0 90px;transition:background-color .15s,color .15s,border-color .15s;transform:none!important}
+.atelier-header-nav{overscroll-behavior-inline:contain}
+@media(max-width:600px){.atelier-theme #atelier-theme-toggle{width:36px;flex:0 0 36px}}

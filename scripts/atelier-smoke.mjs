@@ -13,6 +13,7 @@ try{
  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+ await page.screenshot({path:'atelier-initial-light.png',fullPage:false});
  assert.equal(await page.locator('.atelier-card').count(),6);
  if(await page.locator('body').evaluate(e=>e.classList.contains('studio-edition'))){
   assert.equal(await page.locator('.studio-brand').count(),1);
@@ -39,6 +40,7 @@ try{
  await page.screenshot({path:'atelier-signature-light.png',fullPage:false});
  await page.locator('#atelier-theme-toggle').click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.screenshot({path:'atelier-initial-dark.png',fullPage:false});
  await page.screenshot({path:'atelier-signature-dark.png',fullPage:false});
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
