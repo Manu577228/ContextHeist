@@ -15,8 +15,9 @@
 
 <p align="center"><a href="#the-experience">Judge walkthrough</a> · <a href="#engineering-the-evidence">Algorithms</a> · <a href="#system-architecture">Architecture</a> · <a href="#the-engineering-record">Engineering evidence</a> · <a href="#run-it-inspect-it-extend-it">Developer setup</a></p>
 
-<p align="center"><a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link"><img src="docs/assets/contextheist-dossier/product-demo.svg" width="100%" alt="Complete ContextHeist Demo Video — watch the 4K cinematic product walkthrough on Google Drive"></a></p>
-<p align="center"><sub><b>OFFICIAL PRODUCT WALKTHROUGH</b> · 02:30 · 4K UHD · Narrated with italic subtitles · <a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link">Watch on Google Drive</a></sub></p>
+<p align="center"><a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link"><img src="docs/assets/contextheist-dossier/product-demo.svg" width="100%" alt="ContextHeist — Original Product Walkthrough | Netlify Unwrapped 2026 | 4K UHD"></a></p>
+<p align="center"><sub><b>ORIGINAL PRODUCT WALKTHROUGH / NETLIFY UNWRAPPED 2026</b> · 02:30 · 4K UHD · Narrated with italic subtitles · <a href="https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link">Watch on Google Drive</a></sub></p>
+<p align="center"><sub>Original submission-era walkthrough. The live workspace includes subsequent Signature Edition interface refinements and automatic Arena citation matching; the core investigation workflow remains the same.</sub></p>
 
 ---
 
