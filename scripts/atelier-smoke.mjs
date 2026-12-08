@@ -14,6 +14,18 @@ try{
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  assert.equal(await page.locator('.atelier-card').count(),6);
+ if(await page.locator('body').evaluate(e=>e.classList.contains('studio-edition'))){
+  assert.equal(await page.locator('.studio-brand').count(),1);
+  assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
+  await page.getByRole('button',{name:'Menu +',exact:true}).click();
+  assert.equal(await page.locator('#studio-menu-panel').isVisible(),true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
+  await page.locator('.vi-cta a').first().click();
+  assert.equal(new URL(page.url()).hash,'#studio-tools');
+  await page.locator('.studio-brand').click();
+  assert.equal(new URL(page.url()).hash,'#overview');
+ }
  assert.equal(await page.locator('.atelier-rail a').count(),6);
  for(const a of await page.locator('.atelier-rail a').all()){const hash=await a.getAttribute('href');assert.equal(await page.locator(hash).count(),1,hash)}
  await page.locator('#atelier-theme-toggle').click();
