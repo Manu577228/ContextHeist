@@ -1,7 +1,7 @@
 
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.ATELIER_BROWSER?{executablePath:process.env.ATELIER_BROWSER}:{})});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[],requests=[];

@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -18,8 +18,15 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: node --test tests/*.mjs
-      - run: npm install --no-save --package-lock=false playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Select runner browser
+        run: |
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -n "$browser" ]; then
+            echo "ATELIER_BROWSER=$browser" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Browser integration smoke
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 --directory public > /tmp/contextheist-http.log 2>&1 &
