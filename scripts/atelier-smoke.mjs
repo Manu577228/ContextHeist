@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true,...(process.env.ATELIER_BROWSER?{executablePath:process.env.ATELIER_BROWSER}:{})});
 try{
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
  const errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('dialog',d=>d.accept());
@@ -16,6 +16,13 @@ try{
  assert.equal(await page.locator('.atelier-card').count(),6);
  if(await page.locator('body').evaluate(e=>e.classList.contains('studio-edition'))){
   assert.equal(await page.locator('.studio-brand').count(),1);
+  if(await page.locator('body').evaluate(e=>e.classList.contains('signature-edition'))){
+   assert.equal(await page.locator('.sig-art').count(),6);
+   assert.equal(await page.locator('.sig-about').count(),1);
+   await page.locator('.sig-motion').click();
+   assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
+   await page.locator('.sig-motion').click();
+  }
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
   await page.getByRole('button',{name:'Menu +',exact:true}).click();
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),true);
@@ -28,8 +35,10 @@ try{
  }
  assert.equal(await page.locator('.atelier-rail a').count(),6);
  for(const a of await page.locator('.atelier-rail a').all()){const hash=await a.getAttribute('href');assert.equal(await page.locator(hash).count(),1,hash)}
+ await page.screenshot({path:'atelier-signature-light.png',fullPage:false});
  await page.locator('#atelier-theme-toggle').click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.screenshot({path:'atelier-signature-dark.png',fullPage:false});
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
