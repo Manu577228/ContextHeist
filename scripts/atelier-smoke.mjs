@@ -26,10 +26,19 @@ try{
    await page.locator('.sig-motion').click();
   }
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
-  await page.getByRole('button',{name:'Menu +',exact:true}).click();
+  const menu=page.locator('button[aria-controls="studio-menu-panel"]');
+  assert.equal(await menu.locator('.studio-hamburger i').count(),3);
+  assert.equal(await page.locator('.studio-header-links').isVisible(),false);
+  await menu.click();
+  assert.equal(await menu.getAttribute('aria-expanded'),'true');
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),true);
+  assert.equal(await page.locator('.studio-menu-backdrop').isVisible(),true);
+  assert.equal(await page.locator('#studio-menu-panel a[href="#guidedDemo"]').count(),1);
+  assert.equal(await page.locator('#studio-menu-panel a[href="#vault"]').count(),1);
   await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('aria-expanded'),'false');
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
+  assert.equal(await menu.evaluate(el=>document.activeElement===el),true);
   await page.locator('.vi-cta a').first().click();
   assert.equal(new URL(page.url()).hash,'#studio-tools');
   await page.locator('.studio-brand').click();
@@ -120,6 +129,14 @@ try{
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:'atelier-mobile.png',fullPage:false});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile horizontal overflow');
+ const mobileMenu=page.locator('button[aria-controls="studio-menu-panel"]');
+ await mobileMenu.click();
+ assert.equal(await page.locator('#studio-menu-panel').isVisible(),true);
+ assert.ok(await page.locator('#studio-menu-panel').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1}),'Mobile drawer fits viewport');
+ await page.screenshot({path:'atelier-mobile-navigation.png',fullPage:false});
+ await page.locator('#studio-menu-panel a[href="#detective"]').click();
+ assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
+ assert.equal(new URL(page.url()).hash,'#detective');
  assert.deepEqual(errors,[],'Uncaught browser errors');
  console.log('Atelier browser smoke passed; AI/Vault transport mocked, not production services.');
 }finally{await browser.close()}
