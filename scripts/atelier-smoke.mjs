@@ -138,5 +138,21 @@ try{
  assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
  assert.equal(new URL(page.url()).hash,'#detective');
  assert.deepEqual(errors,[],'Uncaught browser errors');
+ // Motion must remain optional and must never alter evidence values.
+ assert.equal(await page.locator('body').getAttribute('data-kinetic-ready'),'true');
+ assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.locator('.sig-motion').click();
+ assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'on');
+ await page.locator('#title').fill('Motion smoke');
+ await page.locator('#notes').fill('Deploy to staging.');
+ await page.locator('#checks').fill('Where? | staging');
+ await page.locator('#run').click();
+ assert.equal(await page.locator('#score').textContent(),'1/1');
+ await page.locator('.sig-motion').click();
+ assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
+ assert.equal(await page.locator('#score').textContent(),'1/1');
+ assert.equal(await page.locator('.atelier-card').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+ assert.deepEqual(errors,[],'Uncaught errors after motion interaction');
  console.log('Atelier browser smoke passed; AI/Vault transport mocked, not production services.');
 }finally{await browser.close()}
