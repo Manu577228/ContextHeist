@@ -224,5 +224,24 @@ try{
  assert.equal(await page.locator('#demoCoach').isVisible(),false);
  assert.equal(await page.locator('.atelier-card').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
  assert.deepEqual(errors,[],'Uncaught errors after motion interaction');
+ // Autoplay runs only when motion is allowed; pausing retains the currently shown wallpaper.
+ const motionPage=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+ try{
+  await motionPage.route('https://fonts.googleapis.com/**',r=>r.abort());
+  await motionPage.clock.install();
+  await motionPage.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
+  await motionPage.locator('.cinema-wallpaper.is-active').waitFor();
+  await motionPage.waitForFunction(()=>document.body.dataset.cinemaPage==='overview');
+  assert.equal(await motionPage.locator('#overview').getAttribute('data-chapter'),'discover');
+  await motionPage.clock.fastForward(8100);
+  await motionPage.waitForFunction(()=>document.getElementById('overview').dataset.chapter==='investigate');
+  assert.equal(await motionPage.locator('.cinema-wallpaper.is-active').getAttribute('data-wallpaper'),'investigate');
+  await motionPage.getByRole('button',{name:'Pause homepage slideshow'}).click();
+  await motionPage.clock.fastForward(16000);
+  assert.equal(await motionPage.locator('#overview').getAttribute('data-chapter'),'investigate');
+  await motionPage.getByRole('button',{name:'Play homepage slideshow'}).click();
+  await motionPage.clock.fastForward(8100);
+  await motionPage.waitForFunction(()=>document.getElementById('overview').dataset.chapter==='recover');
+ }finally{await motionPage.close()}
  console.log('Atelier browser smoke passed; AI/Vault transport mocked, not production services.');
 }finally{await browser.close()}
