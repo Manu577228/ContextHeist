@@ -20,7 +20,7 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
     const dt=Math.min(32,now-last||16);last=now;
     // The cinematic hero remains dark in both themes; use a dedicated, high-contrast palette.
     const eclipse=hero&&document.body.classList.contains('eclipse-edition');
-    const palette=eclipse?{ink:'#d6ff59',amber:'#ff927f',blue:'#b19bff',text:'#e2e3ef',grid:'#b5a5ff32'}:{ink,amber,blue,text:textColor,grid:gridColor};
+    const palette=eclipse?{ink:'#e5c791',amber:'#ff927f',blue:'#bda6e8',text:'#f4eee1',grid:'#e5c79132'}:{ink,amber,blue,text:textColor,grid:gridColor};
     if(!paused&&!drag&&!reduced.matches)angle+=dt*(eclipse?.00039:.00022);
     const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
     if(!w||!h)return;
