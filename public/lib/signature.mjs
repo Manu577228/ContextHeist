@@ -103,7 +103,7 @@ function mountCinema(hero,stage){
  function schedule(){
   clearTimeout(timer);const running=canPlay();autoplay.textContent=running?'Ⅱ':'▶';
   autoplay.setAttribute('aria-label',running?'Pause homepage slideshow':'Play homepage slideshow');autoplay.title=running?'Pause slideshow':'Play slideshow';autoplay.disabled=reduced.matches||document.body.dataset.signatureMotion==='off';
-  if(running)timer=setTimeout(()=>{if(!hero.matches(':focus-within')&&!controls.matches(':hover'))show(current+1,false,true);else schedule()},8000);
+  if(running)timer=setTimeout(()=>{if((!hero.matches(':focus-within')||document.activeElement===autoplay)&&(!controls.matches(':hover')||autoplay.matches(':hover')))show(current+1,false,true);else schedule()},8000);
  }
  function manualShow(i){manualPause=true;show(i);schedule()}
  autoplay.onclick=()=>{manualPause=!manualPause;schedule()};
