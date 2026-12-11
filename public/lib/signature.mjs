@@ -9,6 +9,71 @@ const art={
  verify:'<g transform="translate(300 200)"><g fill="none" stroke="currentColor" opacity=".25"><circle r="155"/><circle r="168" stroke-dasharray="1 8" stroke-width="3"/></g><g stroke-width="17" fill="none"><circle cx="-76" r="61" stroke="#c6ccc4"/><path d="M-76-61a61 61 0 0 1 0 122" stroke="#c44445"/><circle cx="76" r="61" stroke="#218249"/></g><path d="M-4-8H12M4-15l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m53 1 16 16 32-35" fill="none" stroke="#218249" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>',
  vault:'<g transform="translate(300 200)" stroke="currentColor" fill="none"><circle r="153" opacity=".25"/><circle r="171" stroke-dasharray="2 8" opacity=".3"/><g class="sig-float" stroke-width="2" stroke-linejoin="round"><path d="m0-117 111 57v117L0 116l-111-59V-60z" fill="#363b35"/><path d="m-111-60 111 59 111-59M0-1v117"/><path d="m20 24 60-32v47L20 70z" fill="#141814" stroke="#c4ef67"/><path d="m35 29 12 5 20-21" stroke="#c4ef67" stroke-width="4"/><path d="m-82-40 59 32v65l-59-31z" opacity=".5"/></g></g>'
 };
+
+/** Kinetic choreography: motion never gates access to content or changes evidence. */
+function mountKineticExperience() {
+ const body=document.body;
+ if(body.dataset.kineticReady||typeof Element.prototype.animate!=='function')return;
+ body.dataset.kineticReady='true';
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const allowed=()=>!media.matches&&body.dataset.signatureMotion!=='off';
+ const active=new Map();
+ const ease='cubic-bezier(.16,1,.3,1)';
+ function play(node,frames,options={}){
+  if(!node||!allowed()||!node.getClientRects().length)return;
+  active.get(node)?.cancel();
+  const animation=node.animate(frames,{duration:460,easing:ease,...options});
+  active.set(node,animation);
+  const clear=()=>{if(active.get(node)===animation)active.delete(node)};
+  animation.onfinish=clear;animation.oncancel=clear;
+ }
+ function stop(){for(const animation of active.values())animation.cancel();active.clear()}
+ document.addEventListener('contextheist:motion',()=>{if(!allowed())stop()});
+ media.addEventListener?.('change',()=>{if(!allowed())stop()});
+ const entrance=[{opacity:.25,translate:'0 15px'},{opacity:1,translate:'0 0'}];
+ const settle=[{opacity:.55,translate:'0 7px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}];
+ const heading=document.querySelector('.vi-copy h1');
+ if(heading){
+  // Animate existing content instead of splitting text or altering accessible names.
+  play(heading,[{opacity:.2,translate:'0 24px',clipPath:'inset(0 0 18% 0)'},{opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'}],{duration:720});
+  for(const [i,node] of [...document.querySelectorAll('.vi-copy .eyebrow,.vi-copy p,.vi-copy .vi-cta,.vi-stage')].entries())play(node,entrance,{duration:650,delay:80+i*70});
+ }
+ // Reveal sections only when entering the viewport. No hidden pre-animation state.
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    observer.unobserve(entry.target);
+    const children=entry.target.matches('.atelier-bento,.vi-stats')?[...entry.target.children]:[entry.target.querySelector('h2')||entry.target];
+    children.forEach((node,i)=>play(node,entrance,{duration:560,delay:Math.min(i*65,260)}));
+   }
+  },{threshold:.12});
+  for(const section of document.querySelectorAll('.vi-stats,.sig-about,.studio-section-intro,.atelier-bento,.workspace .panel,.studio-footer'))observer.observe(section);
+ }
+ // Animate actual changed metrics and newly rendered results; never fake numeric values.
+ const watched=['score','summary','repairDelta','beforeValue','afterValue','findingCount','priorityCount','citationCount','vaultCount','vaultScore','vaultDelta','demoTitle','arenaFeedback'];
+ for(const id of watched){
+  const node=document.getElementById(id);if(!node)continue;
+  let previous=node.textContent;
+  new MutationObserver(()=>{const next=node.textContent;if(next===previous)return;previous=next;play(node,settle,{duration:380})}).observe(node,{childList:true,characterData:true,subtree:true});
+ }
+ for(const id of ['results','detectiveFindings','repairChanges','vaultHistory','arenaBody','arenaFinalResults']){
+  const region=document.getElementById(id);if(!region)continue;
+  new MutationObserver(records=>{
+   const nodes=[...new Set(records.flatMap(record=>[...record.addedNodes]).filter(node=>node.nodeType===1))].slice(0,10);
+   nodes.forEach((node,i)=>play(node,settle,{duration:420,delay:Math.min(i*38,190)}));
+  }).observe(region,{childList:true});
+ }
+ function arrive(){
+  const target=document.getElementById(location.hash.slice(1));if(!target)return;
+  const title=target.querySelector('h1,h2')||target;
+  play(title,[{opacity:.6,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:450});
+ }
+ window.addEventListener('hashchange',arrive);
+ document.addEventListener('contextheist:theme',()=>play(document.querySelector('.vi-stage'),[{opacity:.65},{opacity:1}],{duration:340}));
+ // Keep short-lived animations from running after a user leaves the page.
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+}
+
 function mount(){
  const body=document.body,hero=document.getElementById('overview'),cards=document.querySelector('.atelier-bento'),process=document.getElementById('studio-process');
  if(!body.classList.contains('studio-edition')||!hero||!cards||!process||body.classList.contains('signature-edition'))return;
@@ -26,5 +91,6 @@ function mount(){
  const index=el('section','sig-index-list');index.append(el('div','','[ 03 — EXPLORE THE TOOLS ]'));const list=el('div');
  for(const [i,card] of Array.from(cards.children).entries()){const a=link('',card.getAttribute('href'));a.append(el('small','',String(i+1).padStart(2,'0')),el('span','',card.querySelector('h3').textContent),el('b','','↗'));list.append(a)}
  index.append(list);cards.after(index);
+ mountKineticExperience();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
