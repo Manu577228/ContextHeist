@@ -75,10 +75,63 @@ function mountKineticExperience() {
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 }
 
+
+/** Original cinematic chapter experience. Each chapter links to a real tool. */
+function mountCinema(hero,stage){
+ const copy=hero.querySelector('.vi-copy'),heading=copy.querySelector('h1'),description=copy.querySelector('p'),eyebrow=copy.querySelector('.eyebrow'),actions=copy.querySelectorAll('.vi-cta a');
+ const chapters=[
+  {id:'discover',label:'Discover',kicker:'01 / THE INVISIBLE COST OF LOST KNOWLEDGE',lines:['Nothing','important','gets lost.'],accent:'lost.',description:'Every handover leaves a shadow. Find the missing context, follow the evidence and recover the knowledge that makes work possible.',action:'Enter the investigation',href:'#studio-tools',secondary:'Explore guided case',secondaryHref:'#guidedDemo'},
+  {id:'investigate',label:'Investigate',kicker:'02 / NETLIFY AI GATEWAY',lines:['Follow','the missing','context.'],accent:'context.',description:'Go beyond literal checks. Let the AI Detective identify ambiguous instructions, surface dependencies and formulate questions for the handover author.',action:'Meet the AI Detective',href:'#detective',secondary:'Inspect evidence',secondaryHref:'#knowledgeGraph'},
+  {id:'recover',label:'Recover',kicker:'03 / VERIFIED KNOWLEDGE RECOVERY',lines:['Recover','what matters.','Prove it.'],accent:'Prove it.',description:'Lock a baseline. Add human-confirmed clarifications. Retest the same evidence contract and preserve the investigation in your Intelligence Vault.',action:'Explore repair intelligence',href:'#repair',secondary:'Open the Vault',secondaryHref:'#vault'}
+ ];
+ const featureArt=el('div','cinema-feature-art');featureArt.setAttribute('aria-hidden','true');
+ const artSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');artSvg.setAttribute('viewBox','0 0 600 400');featureArt.append(artSvg);stage.append(featureArt);
+ const controls=el('nav','cinema-chapters');controls.setAttribute('aria-label','Introduction chapters');
+ const counter=el('span','cinema-counter','01 / 03');counter.setAttribute('aria-live','polite');
+ const previous=el('button','cinema-arrow','←'),next=el('button','cinema-arrow','→');previous.type=next.type='button';previous.setAttribute('aria-label','Previous introduction chapter');next.setAttribute('aria-label','Next introduction chapter');
+ const choices=el('div','cinema-choices');const buttons=chapters.map((ch,i)=>{
+  const button=el('button','cinema-choice');button.type='button';button.append(el('small','',String(i+1).padStart(2,'0')),el('span','',ch.label));button.setAttribute('aria-pressed',String(i===0));button.onclick=()=>show(i);choices.append(button);return button;
+ });
+ controls.append(counter,choices,previous,next);hero.append(controls);
+ let current=-1;let transition=null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function show(i,initial=false){
+  i=(i+chapters.length)%chapters.length;if(i===current)return;
+  const direction=i>current?1:-1;current=i;const ch=chapters[i];hero.dataset.chapter=ch.id;
+  eyebrow.textContent=ch.kicker;description.textContent=ch.description;heading.replaceChildren();
+  for(const line of ch.lines){const span=el('span','eclipse-headline-line');if(line.endsWith(ch.accent)){span.append(document.createTextNode(line.slice(0,-ch.accent.length)),el('em','',ch.accent))}else span.textContent=line;heading.append(span)}
+  actions[0].textContent=ch.action+' ↗';actions[0].href=ch.href;actions[1].textContent=ch.secondary+' →';actions[1].href=ch.secondaryHref;
+  counter.textContent=String(i+1).padStart(2,'0')+' / 03';buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  featureArt.hidden=i===0;
+  artSvg.innerHTML=i===1?art.investigate:i===2?art.verify:'';
+  const tag=stage.querySelector('.eclipse-stage-tag span:last-child');if(tag)tag.textContent=i===0?'LIVE CONTRACT VISUALIZATION':i===1?'ILLUSTRATION / EVIDENCE NETWORK':'ILLUSTRATION / BEFORE & AFTER';
+  const liveCanvas=stage.querySelector('canvas');if(liveCanvas)liveCanvas.hidden=i!==0;
+  const caption=stage.querySelector('.vi-stage-caption');if(caption)caption.hidden=i!==0;
+  const legend=stage.querySelector('.eclipse-legend');if(legend)legend.hidden=i!==0;
+  transition?.cancel();
+  if(!initial&&!reduced.matches&&document.body.dataset.signatureMotion!=='off'&&typeof copy.animate==='function'){
+   transition=copy.animate([{opacity:.08,translate:(direction*42)+'px 0',clipPath:'inset(0 0 0 100%)'},{opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'}],{duration:650,easing:'cubic-bezier(.16,1,.3,1)'});
+   if(!featureArt.hidden)featureArt.animate([{opacity:0,scale:'.72',rotate:'-8deg'},{opacity:1,scale:'1',rotate:'0deg'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
+ }
+ previous.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
+ controls.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));buttons[current].focus()}});
+ document.addEventListener('contextheist:motion',()=>{if(document.body.dataset.signatureMotion==='off'){transition?.cancel();featureArt.getAnimations?.().forEach(a=>a.cancel())}});
+ show(0,true);
+ // A nonblocking diagonal wipe when entering a real section. Navigation itself is never delayed.
+ const curtain=el('div','cinema-curtain');curtain.setAttribute('aria-hidden','true');document.body.append(curtain);
+ let wipe=null;
+ document.addEventListener('contextheist:motion',()=>{if(document.body.dataset.signatureMotion==='off')wipe?.cancel()});
+ window.addEventListener('hashchange',()=>{
+  if(reduced.matches||document.body.dataset.signatureMotion==='off'||typeof curtain.animate!=='function')return;
+  wipe?.cancel();wipe=curtain.animate([{transform:'translateY(110%) skewY(-7deg)'},{transform:'translateY(-110%) skewY(-7deg)'}],{duration:570,easing:'cubic-bezier(.65,0,.25,1)'});
+ });
+}
+
 function mount(){
  const body=document.body,hero=document.getElementById('overview'),cards=document.querySelector('.atelier-bento'),process=document.getElementById('studio-process');
  if(!body.classList.contains('studio-edition')||!hero||!cards||!process||body.classList.contains('signature-edition'))return;
- body.classList.add('signature-edition','eclipse-edition');
+ body.classList.add('signature-edition','eclipse-edition','cinema-edition');
  const word=el('div','sig-wordmark');word.setAttribute('aria-hidden','true');word.append(el('strong','','ContextHeist.'),el('sup','','[ CH / 01 ]'));hero.before(word);
  hero.querySelector('h1').innerHTML='<span class="eclipse-headline-line">Nothing</span><span class="eclipse-headline-line">important</span><span class="eclipse-headline-line">gets <em>lost.</em></span>';
  const brand=document.querySelector('.studio-brand-mark');if(brand)brand.textContent='✳';
@@ -96,6 +149,7 @@ function mount(){
  const index=el('section','sig-index-list');index.append(el('div','','[ 03 — EXPLORE THE TOOLS ]'));const list=el('div');
  for(const [i,card] of Array.from(cards.children).entries()){const a=link('',card.getAttribute('href'));a.append(el('small','',String(i+1).padStart(2,'0')),el('span','',card.querySelector('h3').textContent),el('b','','↗'));list.append(a)}
  index.append(list);cards.after(index);
+ mountCinema(hero,stage);
  mountKineticExperience();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
