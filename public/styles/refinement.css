@@ -31,7 +31,7 @@
   --refine-surface: #141414;
   --refine-silver: #a3a3a3;
   --refine-white: #f5f5f5;
-  --refine-border: rgba(255,255,255,.12);
+  --refine-border: rgba(255, 255, 255,.12);
   --refine-ease: cubic-bezier(.22,1,.36,1);
 }
 
@@ -59,13 +59,13 @@ body {
   background-image:
     radial-gradient(
       ellipse at top left,
-      rgba(255,255,255,.035),
+      rgba(255, 255, 255,.035),
       transparent 65%
     );
 
   box-shadow:
-    0 12px 35px rgba(0,0,0,.22),
-    inset 0 1px 0 rgba(255,255,255,.055);
+    0 12px 35px rgba(0, 0, 0,.22),
+    inset 0 1px 0 rgba(255, 255, 255,.055);
 
   transition:
     border-color .35s var(--refine-ease),
@@ -73,7 +73,7 @@ body {
 }
 
 .panel:hover {
-  border-color: rgba(255,255,255,.20);
+  border-color: rgba(255, 255, 255,.20);
 }
 
 .panel h2 {
@@ -81,7 +81,7 @@ body {
 }
 
 .sidebar {
-  background-color: rgba(10,10,10,.94);
+  background-color: rgba(10, 10, 10,.94);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -95,7 +95,7 @@ body {
 
 .nav-link.active {
   color: #ffffff;
-  background: rgba(255,255,255,.08);
+  background: rgba(255, 255, 255,.08);
 }
 
 .nav-link.active .icon {
@@ -106,15 +106,15 @@ body {
   background:
     linear-gradient(
       145deg,
-      rgba(255,255,255,.10),
-      rgba(255,255,255,.02)
+      rgba(255, 255, 255,.10),
+      rgba(255, 255, 255,.02)
     );
 
-  border: 1px solid rgba(255,255,255,.15);
+  border: 1px solid rgba(255, 255, 255,.15);
 
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 5px 18px rgba(0,0,0,.22);
+    inset 0 1px 0 rgba(255, 255, 255,.08),
+    0 5px 18px rgba(0, 0, 0,.22);
 
   transition:
     transform .35s var(--refine-ease),
@@ -123,7 +123,7 @@ body {
 
 .icon-tile:hover {
   transform: translateY(-2px);
-  border-color: rgba(255,255,255,.35);
+  border-color: rgba(255, 255, 255,.35);
 }
 
 button:not(:disabled) {
@@ -161,8 +161,8 @@ textarea {
 
 input:not([type="checkbox"]):focus,
 textarea:focus {
-  border-color: rgba(255,255,255,.45);
-  box-shadow: 0 0 0 3px rgba(255,255,255,.05);
+  border-color: rgba(255, 255, 255,.45);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255,.05);
 }
 
 .vault-stat,
@@ -170,7 +170,7 @@ textarea:focus {
 .vault-record,
 .repair-change {
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.04);
+    inset 0 1px 0 rgba(255, 255, 255,.04);
 }
 
 .vault-stat-value,

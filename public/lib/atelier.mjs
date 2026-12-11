@@ -18,7 +18,7 @@ const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function setTheme(theme,toggle){
  document.documentElement.dataset.theme=theme;
  try{localStorage.setItem('contextheist-theme',theme)}catch{}
- document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0c1015':'#ffffff');
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0d1017':'#ffffff');
  const isDark=theme==='dark';toggle.innerHTML=(isDark?sun:moon)+(isDark?' Light':' Dark');
  toggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');toggle.setAttribute('aria-pressed',String(isDark));
  document.dispatchEvent(new Event('contextheist:theme'));

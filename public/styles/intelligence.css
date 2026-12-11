@@ -260,7 +260,7 @@
 
 .legend-line.missing {
   background: repeating-linear-gradient(
-    90deg, #888 0 4px, transparent 4px 8px
+    90deg, #888888 0 4px, transparent 4px 8px
   );
 }
 

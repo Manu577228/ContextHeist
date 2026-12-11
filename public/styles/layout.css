@@ -36,7 +36,7 @@
   top: -300px;
   left: 20%;
   border-radius: 50%;
-  background: rgba(255,255,255,.075);
+  background: rgba(255, 255, 255,.075);
   filter: blur(140px);
   animation: ambient 18s ease-in-out infinite;
 }
@@ -66,7 +66,7 @@
   flex-direction: column;
   padding: 18px 12px;
 
-  background: rgba(17,17,17,.82);
+  background: rgba(17, 17, 17,.82);
   border: 1px solid var(--border);
   border-radius: 22px;
   backdrop-filter: blur(30px);
