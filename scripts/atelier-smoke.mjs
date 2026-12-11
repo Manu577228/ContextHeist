@@ -61,7 +61,19 @@ try{
   assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
   assert.equal(await menu.evaluate(el=>document.activeElement===el),true);
   await page.locator('.vi-cta a').first().click();
-  assert.equal(new URL(page.url()).hash,'#studio-tools');
+  assert.equal(new URL(page.url()).hash,'#studio');
+  await page.waitForFunction(()=>document.body.dataset.cinemaPage==='studio');
+  assert.equal(await page.locator('#studio').isVisible(),true);
+  assert.equal(await page.locator('#overview').isVisible(),false);
+  assert.equal(await page.locator('#detective').isVisible(),false);
+  await page.locator('#title').fill('Route state preservation');
+  await page.locator('.cinema-page-nav a[href="#evidence"]').click();
+  await page.waitForFunction(()=>document.body.dataset.cinemaPage==='evidence');
+  assert.equal(await page.locator('#evidence').isVisible(),true);
+  assert.equal(await page.locator('#studio').isVisible(),false);
+  await page.goBack();
+  await page.waitForFunction(()=>document.body.dataset.cinemaPage==='studio');
+  assert.equal(await page.locator('#title').inputValue(),'Route state preservation');
   await page.locator('.studio-brand').click();
   assert.equal(new URL(page.url()).hash,'#overview');
  }
@@ -76,6 +88,8 @@ try{
  await page.locator('#atelier-theme-toggle').waitFor();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  await page.locator('#atelier-theme-toggle').click();
+ await page.evaluate(()=>location.hash='#studio-tools');
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='studio-tools');
  await page.locator('#title').fill('Browser smoke test');
  await page.locator('#notes').fill('Deploy to staging.');
  await page.locator('#checks').fill('Where? | staging\nRollback? | previous release');
@@ -141,6 +155,8 @@ try{
  assert.ok(requests.includes('vault:POST'));
  await page.locator('.atelier-import input[type=file]').setInputFiles({name:'smoke.md',mimeType:'text/markdown',buffer:Buffer.from('Imported handover text.')});
  await page.waitForFunction(()=>document.querySelector('#notes').value==='Imported handover text.');
+ await page.evaluate(()=>location.hash='#overview');
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='overview');
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:'atelier-desktop.png',fullPage:false});
  await page.locator('#atelier-theme-toggle').click();
@@ -160,6 +176,9 @@ try{
  await page.locator('#studio-menu-panel a[href="#detective"]').click();
  assert.equal(await page.locator('#studio-menu-panel').isVisible(),false);
  assert.equal(new URL(page.url()).hash,'#detective');
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='detective');
+ assert.equal(await page.locator('#detective').isVisible(),true);
+ assert.equal(await page.locator('#overview').isVisible(),false);
  assert.deepEqual(errors,[],'Uncaught browser errors');
  // Motion must remain optional and must never alter evidence values.
  assert.equal(await page.locator('body').getAttribute('data-kinetic-ready'),'true');
@@ -167,6 +186,8 @@ try{
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.locator('.sig-motion').click();
  assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'on');
+ await page.evaluate(()=>location.hash='#studio-tools');
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='studio-tools');
  await page.locator('#title').fill('Motion smoke');
  await page.locator('#notes').fill('Deploy to staging.');
  await page.locator('#checks').fill('Where? | staging');
@@ -175,6 +196,20 @@ try{
  await page.locator('.sig-motion').click();
  assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
  assert.equal(await page.locator('#score').textContent(),'1/1');
+ // Guided demo must follow actual tool pages and retain its coach across transitions.
+ await page.evaluate(()=>location.hash='#guidedDemo');
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='guidedDemo');
+ await page.locator('#demoLaunch').click();
+ await page.waitForFunction(()=>document.body.dataset.cinemaPage==='evidence');
+ assert.equal(await page.locator('#demoCoach').isVisible(),true);
+ for(const id of ['knowledgeGraph','studio','repair']){
+   await page.locator('#demoNext').click();
+   await page.waitForFunction(id=>document.body.dataset.cinemaPage===id,id);
+   assert.equal(await page.locator('#demoCoach').isVisible(),true);
+ }
+ assert.match(await page.locator('#repairDelta').textContent(),/\+75 pp/);
+ await page.locator('#demoNext').click();
+ assert.equal(await page.locator('#demoCoach').isVisible(),false);
  assert.equal(await page.locator('.atelier-card').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
  assert.deepEqual(errors,[],'Uncaught errors after motion interaction');
  console.log('Atelier browser smoke passed; AI/Vault transport mocked, not production services.');
