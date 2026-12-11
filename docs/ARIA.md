@@ -1,8 +1,10 @@
 # ARIA — ContextHeist Evidence Intelligence Ambassador
 
-ARIA is an optional read-only documentation companion, separate from the AI Context Detective. The exact Anvi voice and agent configuration are prepared; **live voice is not active yet**. No credits are consumed by reading this page.
+ARIA is an optional read-only documentation companion, separate from the AI Context Detective. The exact Anvi voice is configured on ElevenLabs. The ContextHeist agent's main branch was republished after a public initialization error; successful microphone playback is not yet verified. No credits are consumed by reading this page. Voice calls consume the owner's allowance.
 
 [Watch the complete 4K Anvi-narrated demo](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link) · [Main README](../README.md) · [Agent configuration](ambassador/agent-config.json) · [Agent prompt](ambassador/prompt.md)
+
+[Open the independent voice widget](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/) · [Direct ElevenLabs conversation](https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb)
 
 ## Ask ARIA — source-backed reference answers
 
@@ -16,7 +18,7 @@ ARIA is an optional read-only documentation companion, separate from the AI Cont
 | How are repairs compared? | Use the unchanged contract and partition requirements into recovered, retained, regressed and unresolved. The later 100%→100% retest demonstrates stability, not another gain. |
 | How does Netlify Database fit? | A workspace token scopes saved snapshots; the server hashes it and uses parameterized owner-scoped SQL. It is not full enterprise identity. |
 | What has been tested? | Application CI #57 passed; browser smoke mocks AI and Vault transport. Earlier production tests are separate checkpoints. |
-| Does ARIA need my API key? | The intended owner-funded public voice session would not require a visitor model key. It is not provisioned yet; the owner must select the ElevenLabs account and review usage controls. |
+| Does ARIA need my API key? | The public agent is configured with authentication disabled; visitors do not need a model API key. Usage is charged to the owner. Live audio still requires a successful retest. |
 
 ## Demo chapters
 
@@ -31,8 +33,8 @@ ARIA is an optional read-only documentation companion, separate from the AI Cont
 
 [Exact subtitles](demo/friday-release.srt) · [Technical dossier](../ENGINEERING-DOSSIER.md) · [Verification run #57](https://github.com/Manu577228/ContextHeist/actions/runs/48718673674)
 
-## Voice activation
+## Voice configuration
 
-Select the intended ElevenLabs billing workspace. Provision the agent using the pinned public knowledge sources and system prompt; enable retrieval and source attribution. Disable file uploads, set a 180-second session maximum, verify credit/concurrency and retention settings, then test the answers. A session limit alone does not cap aggregate spend. Only after verifying the public share link, replace the pending-status banner with the confirmed link. Use ElevenLabs-hosted conversation access so it does not depend on another Netlify production deployment. No API credentials should be committed.
+The Anvi-powered agent is provisioned with five pinned public documents, RAG, source attribution, a 180-second session cap and disabled file uploads. The direct hosted conversation and independent widget route use the same agent ID. The widget is hosted alongside HydroGrid's Agentic Desk so it does not depend on the paused Netlify deployment. A daily call cap, concurrency limit, bursting and recording/retention settings should be reviewed by the owner in ElevenLabs; they have not been changed here. A per-session cap does not cap aggregate spend. Do not enter private data or credentials.
 
 The original demo and Netlify submission remain unchanged. ARIA must never claim access to private handover content or execute application actions.

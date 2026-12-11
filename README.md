@@ -17,9 +17,9 @@
 ---
 
 
-<p align="center"><a href="docs/ARIA.md"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Voice activation pending."></a></p>
+<p align="center"><a href="https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Anvi voice guide."></a></p>
 
-**[Meet ARIA — ContextHeist's documentation guide](docs/ARIA.md).** Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. Anvi voice integration is prepared; live conversations are not yet enabled. ARIA is separate from the submitted application's AI Detective.
+**[Open ARIA's Anvi voice guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** [Direct ElevenLabs conversation](https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb) · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. Anvi voice is configured on ElevenLabs; the main branch was republished after an initialization error. Live audio retest is pending. The independent voice guide is hosted separately from the submitted Netlify application. Public calls consume the owner's ElevenLabs allowance; do not enter secrets. ARIA is separate from the submitted application's AI Detective.
 
 ## Why ContextHeist
 

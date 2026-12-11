@@ -11,7 +11,7 @@
   "max_duration_seconds": 180,
   "source_attribution": true,
   "file_uploads": false,
-  "public_voice_enabled": false,
+  "public_voice_enabled": true,
   "knowledge_sources": [
     "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/README.md",
     "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/ENGINEERING-DOSSIER.md",
@@ -20,5 +20,8 @@
     "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/public/engine.mjs"
   ],
   "prompt_file": "prompt.md",
-  "status": "Prepared configuration; ElevenLabs provisioning pending owner billing workspace selection."
+  "status": "Agent configured and main branch republished after initialization error; live microphone retest pending.",
+  "agent_id": "agent_6901m9hy53knfccr5n6tsrwngfpb",
+  "share_url": "https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb",
+  "independent_widget_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"
 }
