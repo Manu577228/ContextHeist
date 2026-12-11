@@ -1,0 +1,205 @@
+1
+00:00:00,324 --> 00:00:04,044
+Critical workplace knowledge often disappears during handovers.
+
+2
+00:00:04,594 --> 00:00:09,554
+ContextHeist finds missing context before it becomes an operational problem.
+
+3
+00:00:12,325 --> 00:00:14,525
+Start with a fictional workplace case.
+
+4
+00:00:14,895 --> 00:00:19,855
+The guided experience leads through evidence, the knowledge graph, and
+confirmed repairs.
+
+5
+00:00:28,100 --> 00:00:32,180
+The workspace combines source notes and an explicit evidence contract.
+
+6
+00:00:32,510 --> 00:00:35,730
+Each requirement can be tested against the available text.
+
+7
+00:00:36,325 --> 00:00:39,035
+The Friday release has four required answers.
+
+8
+00:00:39,305 --> 00:00:40,765
+Only one is supported:
+
+9
+00:00:41,055 --> 00:00:45,975
+1/4 checks pass, leaving three gaps and 25% evidence coverage.
+
+10
+00:00:50,325 --> 00:00:55,081
+With consent, the server-side AI Detective uses Netlify AI Gateway
+
+11
+00:00:55,081 --> 00:00:58,525
+to examine ambiguous or incomplete handover instructions.
+
+12
+00:01:01,325 --> 00:01:04,895
+The AI returns four findings, three high priority.
+
+13
+00:01:05,295 --> 00:01:10,155
+Zero source citations matched in this run, so these findings require human
+review.
+
+14
+00:01:14,271 --> 00:01:18,181
+Supply a fictional author-confirmed pipeline name and configuration.
+
+15
+00:01:18,551 --> 00:01:22,031
+Only confirmed information should be added to the original notes.
+
+16
+00:01:24,100 --> 00:01:27,640
+Clarify which staging environment is approved for smoke testing.
+
+17
+00:01:27,960 --> 00:01:33,790
+The required URL is https://staging.example.com.
+
+18
+00:01:34,060 --> 00:01:37,410
+Add the clarification and rerun the same evidence checks.
+
+19
+00:01:37,700 --> 00:01:41,780
+The AI proposes questions; the human supplies the confirmed answer.
+
+20
+00:01:42,191 --> 00:01:45,371
+Review missing rollback instructions and the release approver.
+
+21
+00:01:45,711 --> 00:01:49,311
+The fictional handover needs explicit, actionable details.
+
+22
+00:01:51,245 --> 00:01:56,435
+The original contract is unchanged: baseline 1/4, current 4/4.
+
+23
+00:01:56,785 --> 00:02:00,405
+Three additional checks pass after the confirmed clarifications.
+
+24
+00:02:04,969 --> 00:02:08,817
+Can a recipient answer the handover questions using its source evidence?
+
+25
+00:02:09,102 --> 00:02:12,851
+The arena evaluates both the response and the supporting citation.
+
+26
+00:02:12,993 --> 00:02:15,783
+Answer: run the approved release pipeline.
+
+27
+00:02:16,083 --> 00:02:20,233
+Verify against the source rather than trusting an unsupported response.
+
+28
+00:02:21,195 --> 00:02:26,415
+Answer: https://staging.example.com.
+
+29
+00:02:26,905 --> 00:02:30,285
+The arena matches the expected phrase and supporting evidence.
+
+30
+00:02:35,155 --> 00:02:36,755
+Answer: Morgan Lee.
+
+31
+00:02:37,185 --> 00:02:40,935
+Evidence matching makes the approval requirement independently checkable.
+
+32
+00:02:44,115 --> 00:02:46,785
+Answer: restore the previous deployment.
+
+33
+00:02:47,255 --> 00:02:51,975
+The completed investigation shows 4/4 answers and citations matched.
+
+34
+00:02:58,075 --> 00:03:01,815
+Explore the evidence map to see all four verified requirements.
+
+35
+00:03:02,155 --> 00:03:05,695
+Select connected nodes to inspect their supporting source lines.
+
+36
+00:03:16,075 --> 00:03:20,055
+The interactive spatial graph provides another view of the same evidence.
+
+37
+00:03:20,315 --> 00:03:24,725
+It is a visualization of the current contract, not an AI risk prediction.
+
+38
+00:03:30,075 --> 00:03:34,835
+With explicit consent, save an investigation snapshot to Intelligence Vault.
+
+39
+00:03:35,255 --> 00:03:39,985
+The saved Friday release record shows 100% literal evidence coverage.
+
+40
+00:03:56,075 --> 00:03:59,515
+Revisit the stored record and inspect the latest coverage.
+
+41
+00:03:59,935 --> 00:04:03,505
+The vault preserves evidence snapshots for future handover review.
+
+42
+00:04:09,075 --> 00:04:15,655
+Retest the already-repaired handover: 100% to 100%, zero regressions.
+
+43
+00:04:16,015 --> 00:04:21,675
+This is a stability check, separate from the original 25% to 100% recovery.
+
+44
+00:04:26,075 --> 00:04:30,145
+Dedicated views retain the same investigation as users navigate.
+
+45
+00:04:30,475 --> 00:04:34,225
+The Evidence Lab confirms all four requirements are now present.
+
+46
+00:04:38,075 --> 00:04:41,665
+Review the verification report and the completed blind challenge.
+
+47
+00:04:42,025 --> 00:04:45,265
+Results can be exported for review outside the application.
+
+48
+00:04:50,850 --> 00:04:51,920
+Find the gaps.
+
+49
+00:04:52,097 --> 00:04:53,335
+Confirm the repairs.
+
+50
+00:04:53,582 --> 00:04:55,088
+Verify the evidence.
+
+51
+00:04:55,463 --> 00:04:59,730
+Netlify AI Gateway + Netlify Database power the workflow.
