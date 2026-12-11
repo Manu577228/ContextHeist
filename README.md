@@ -17,9 +17,15 @@
 ---
 
 
-<p align="center"><a href="https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Independent spoken documentation guide."></a></p>
+<p align="center"><a href="https://contextheist-voice-guide.vercel.app/"><img src="docs/assets/aria-voice-guide.svg" width="100%" alt="ARIA — ContextHeist obsidian voice guide"></a></p>
 
-**[Talk to ARIA — live neural voice](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. ARIA retrieves curated, source-linked answers and synthesizes speech live on your device using Kokoro neural voices. Bella is the default; Heart, Sarah and Emma are selectable. No prerecorded answers or automatic robotic device fallback. No ElevenLabs dependency or visitor API key. First use downloads the neural model; browser support and inference time vary. Typed questions remain available. This separate documentation companion does not change the submitted Netlify application. ARIA is separate from the submitted application's AI Detective.
+## Meet ARIA — ContextHeist evidence ambassador
+
+[**Talk to ARIA — fast Google-preferred voice**](https://contextheist-voice-guide.vercel.app/) · [Voice guide setup and boundaries](docs/VOICE_GUIDE.md) · [Source](ambassador/index.html)
+
+Explore 23 curated answers, 62 selected documentation passages and seven spoken chapters. Google Indian English Female is preferred when available, then Google US English and system voices. No visitor API key or paid TTS integration. Optional Heart mode downloads a model. ARIA is separate from the submitted Netlify application, AI Detective and Vault; it cannot write data. Use fictional or authorized non-sensitive content only.
+
+[Original ARIA neural guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).
 
 ## Why ContextHeist
 
