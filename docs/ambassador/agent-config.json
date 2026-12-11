@@ -1,0 +1,24 @@
+{
+  "name": "ARIA — ContextHeist Evidence Intelligence Ambassador",
+  "language": "en",
+  "voice": {
+    "name": "Anvi - Warm, Emotional Girlfriend",
+    "id": "dVTC43Yewy5fAIcmsISI"
+  },
+  "first_message": "Hello! I'm ARIA, your ContextHeist technical guide. Ask me about the Friday release demo, evidence verification, human-confirmed repairs, Netlify AI Gateway, or Intelligence Vault.",
+  "model": "gpt-4o-mini",
+  "temperature": 0.1,
+  "max_duration_seconds": 180,
+  "source_attribution": true,
+  "file_uploads": false,
+  "public_voice_enabled": false,
+  "knowledge_sources": [
+    "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/README.md",
+    "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/ENGINEERING-DOSSIER.md",
+    "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/docs/demo/friday-release.srt",
+    "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/docs/PHOENIX.md",
+    "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/public/engine.mjs"
+  ],
+  "prompt_file": "prompt.md",
+  "status": "Prepared configuration; ElevenLabs provisioning pending owner billing workspace selection."
+}

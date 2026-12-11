@@ -16,6 +16,11 @@
 
 ---
 
+
+<p align="center"><a href="docs/ARIA.md"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Voice activation pending."></a></p>
+
+**[Meet ARIA — ContextHeist's documentation guide](docs/ARIA.md).** Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. Anvi voice integration is prepared; live conversations are not yet enabled. ARIA is separate from the submitted application's AI Detective.
+
 ## Why ContextHeist
 
 A handover can be hundreds of lines long and still leave its recipient unable to deploy, escalate an incident, or roll back a release. Traditional documentation tools help people write notes. **ContextHeist helps people find out what those notes failed to transfer.**
