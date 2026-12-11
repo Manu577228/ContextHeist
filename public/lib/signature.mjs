@@ -30,13 +30,14 @@ function mountKineticExperience() {
  function stop(){for(const animation of active.values())animation.cancel();active.clear()}
  document.addEventListener('contextheist:motion',()=>{if(!allowed())stop()});
  media.addEventListener?.('change',()=>{if(!allowed())stop()});
- const entrance=[{opacity:.25,translate:'0 15px'},{opacity:1,translate:'0 0'}];
- const settle=[{opacity:.55,translate:'0 7px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}];
+ const entrance=[{opacity:.15,translate:'0 42px',scale:'.97'},{opacity:1,translate:'0 0',scale:'1'}];
+ const settle=[{opacity:.25,translate:'0 22px',scale:'.96'},{opacity:1,translate:'0 -2px',scale:'1.015',offset:.7},{opacity:1,translate:'0 0',scale:'1'}];
  const heading=document.querySelector('.vi-copy h1');
  if(heading){
   // Animate existing content instead of splitting text or altering accessible names.
-  play(heading,[{opacity:.2,translate:'0 24px',clipPath:'inset(0 0 18% 0)'},{opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'}],{duration:720});
-  for(const [i,node] of [...document.querySelectorAll('.vi-copy .eyebrow,.vi-copy p,.vi-copy .vi-cta,.vi-stage')].entries())play(node,entrance,{duration:650,delay:80+i*70});
+  for(const [i,line] of [...heading.querySelectorAll('.eclipse-headline-line')].entries())play(line,[{opacity:0,translate:'0 85px',rotate:'4deg',clipPath:'inset(0 0 100% 0)'},{opacity:1,translate:'0 0',rotate:'0deg',clipPath:'inset(0 0 0 0)'}],{duration:900,delay:i*105,fill:'backwards'});
+  for(const [i,node] of [...document.querySelectorAll('.vi-copy .eyebrow,.vi-copy p,.vi-copy .vi-cta,.vi-stage')].entries())play(node,entrance,{duration:850,delay:90+i*85});
+  play(document.querySelector('.eclipse-orbit-frame'),[{opacity:0,scale:'.55',rotate:'-45deg'},{opacity:1,scale:'1',rotate:'0deg'}],{duration:1150,delay:100});
  }
  // Reveal sections only when entering the viewport. No hidden pre-animation state.
  if('IntersectionObserver' in window){
@@ -66,7 +67,7 @@ function mountKineticExperience() {
  function arrive(){
   const target=document.getElementById(location.hash.slice(1));if(!target)return;
   const title=target.querySelector('h1,h2')||target;
-  play(title,[{opacity:.6,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:450});
+  play(title,[{opacity:.35,translate:'-25px 0',clipPath:'inset(0 100% 0 0)'},{opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'}],{duration:650});
  }
  window.addEventListener('hashchange',arrive);
  document.addEventListener('contextheist:theme',()=>play(document.querySelector('.vi-stage'),[{opacity:.65},{opacity:1}],{duration:340}));
@@ -77,13 +78,17 @@ function mountKineticExperience() {
 function mount(){
  const body=document.body,hero=document.getElementById('overview'),cards=document.querySelector('.atelier-bento'),process=document.getElementById('studio-process');
  if(!body.classList.contains('studio-edition')||!hero||!cards||!process||body.classList.contains('signature-edition'))return;
- body.classList.add('signature-edition');
+ body.classList.add('signature-edition','eclipse-edition');
  const word=el('div','sig-wordmark');word.setAttribute('aria-hidden','true');word.append(el('strong','','ContextHeist.'),el('sup','','[ CH / 01 ]'));hero.before(word);
- hero.querySelector('h1').innerHTML='Nothing<br>important<br>gets <em>lost.</em>';
+ hero.querySelector('h1').innerHTML='<span class="eclipse-headline-line">Nothing</span><span class="eclipse-headline-line">important</span><span class="eclipse-headline-line">gets <em>lost.</em></span>';
  const brand=document.querySelector('.studio-brand-mark');if(brand)brand.textContent='✳';
  const nav=document.querySelector('.studio-header-links');if(nav){const about=link('About','#signature-about');about.append(el('small','','02'));nav.children[0].after(about);Array.from(nav.children).forEach((a,i)=>{const s=a.querySelector('small');if(s)s.textContent=String(i+1).padStart(2,'0')})}
  const about=el('section','sig-about');about.id='signature-about';const idx=el('span','sig-about-index','[ 01 — OUR PURPOSE ]'),copy=el('div'),heading=el('h2');heading.innerHTML='Knowledge should travel with the work. <em>Not disappear with the person who did it.</em>';copy.append(heading,link('Explore the investigation process ↗','#studio-process'));about.append(idx,copy);process.before(about);
- const stage=hero.querySelector('.vi-stage');const motion=el('button','sig-motion','Pause motion');motion.type='button';motion.setAttribute('aria-pressed','false');stage.append(motion);
+ const stage=hero.querySelector('.vi-stage');
+ const orbitFrame=el('div','eclipse-orbit-frame');orbitFrame.setAttribute('aria-hidden','true');orbitFrame.innerHTML='<span></span><span></span><span></span><i></i>';stage.prepend(orbitFrame);
+ const tag=el('div','eclipse-stage-tag');tag.append(el('span','eclipse-stage-dot'),el('span','','LIVE CONTRACT VISUALIZATION'));stage.append(tag);
+ const legend=el('div','eclipse-legend');for(const [label,kind] of [['Matched','match'],['Missing','gap']]){const item=el('span');const dot=el('i','eclipse-'+kind);dot.setAttribute('aria-hidden','true');item.append(dot,document.createTextNode(label));legend.append(item)}stage.append(legend);
+ const motion=el('button','sig-motion','Pause motion');motion.type='button';motion.setAttribute('aria-pressed','false');stage.append(motion);
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  function setMotion(off){body.dataset.signatureMotion=off?'off':'on';motion.textContent=off?'Resume motion':'Pause motion';motion.setAttribute('aria-pressed',String(off));document.dispatchEvent(new CustomEvent('contextheist:motion',{detail:{paused:off}}))}
  setMotion(media.matches);motion.onclick=()=>setMotion(body.dataset.signatureMotion!=='off');
