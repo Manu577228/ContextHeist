@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" role="img" aria-labelledby="title description">
+<title id="title">ContextHeist — Watch the complete product demonstration</title>
+<desc id="description">Cinematic monochrome cover for the 4 minute 59 second narrated 4K demonstration. Fictional Friday release evidence coverage improves from 25 to 100 percent. Click the linked cover in the README to watch on Google Drive.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#151515"/><stop offset=".6" stop-color="#080808"/><stop offset="1" stop-color="#24231f"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#e7e3d7" stop-opacity=".13"/><stop offset="1" stop-color="#e7e3d7" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f9f7f0"/><stop offset="1" stop-color="#d8d5cc"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#dad6cc" stroke-opacity=".065" fill="none"/></pattern>
+<clipPath id="frame"><rect width="1440" height="520" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1440" height="520" fill="url(#bg)"/><rect width="1440" height="520" fill="url(#grid)"/>
+<ellipse cx="1090" cy="245" rx="440" ry="310" fill="url(#halo)"/>
+<rect x="1" y="1" width="1438" height="518" rx="15" stroke="#4a4944" fill="none" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f4f1e8">
+<text x="56" y="52" font-family="monospace" font-size="14" letter-spacing="3" fill="#b7b3a9">CONTEXTHEIST / PRODUCT FILM</text>
+<path d="M56 70H1384" stroke="#77746c" stroke-opacity=".46"/>
+<text x="1384" y="52" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="2" fill="#b7b3a9">NETLIFY UNWRAPPED 2026</text>
+<text x="53" y="164" font-size="65" font-weight="700" letter-spacing="-3">Nothing important</text>
+<text x="53" y="233" font-family="Georgia, Times New Roman, serif" font-size="69" font-style="italic" letter-spacing="-3" fill="#d4d0c5">gets lost.</text>
+<text x="57" y="278" font-size="21" fill="#bcb9b0">One handover. Three missing answers.</text>
+<text x="57" y="307" font-size="21" fill="#bcb9b0">A complete, human-confirmed investigation.</text>
+<rect x="56" y="340" width="470" height="69" rx="34.5" fill="url(#paper)"/>
+<circle cx="94" cy="374.5" r="23" fill="#111"/><path d="M89 363.5L105 374.5 89 385.5Z" fill="#f4f1e8"/>
+<text x="130" y="382" fill="#141414" font-size="23" font-weight="700">Watch product demo</text>
+<path d="M475 385l19-19m-15 0h15v15" stroke="#171717" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="441" font-size="13" font-family="monospace" fill="#a9a69c" letter-spacing="1.2">4:59 MIN  /  4K UHD  /  ENGLISH CAPTIONS</text>
+</g>
+<g transform="translate(796 92)" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="588" height="353" rx="12" fill="#131313" stroke="#5b5953"/>
+<path d="M0 42H588" stroke="#4a4944"/>
+<circle cx="20" cy="21" r="4" fill="#8f8c83"/><circle cx="34" cy="21" r="4" fill="#5b5953"/><circle cx="48" cy="21" r="4" fill="#5b5953"/>
+<text x="72" y="25" font-family="monospace" font-size="11" letter-spacing="1.2" fill="#c6c2b7">FRIDAY RELEASE / FICTIONAL CASE</text>
+<text x="566" y="25" text-anchor="end" font-family="monospace" font-size="10" fill="#99958c">EVIDENCE SUMMARY</text>
+<g transform="translate(20 63)">
+<rect width="260" height="130" rx="7" fill="#232321" stroke="#464540"/>
+<text x="16" y="25" font-family="monospace" font-size="11" letter-spacing="1" fill="#a6a399">01 / BEFORE</text>
+<text x="14" y="81" font-size="52" font-weight="700" fill="#f3f0e7" letter-spacing="-3">25%</text>
+<rect x="16" y="97" width="226" height="5" rx="2.5" fill="#464540"/><rect x="16" y="97" width="56.5" height="5" rx="2.5" fill="#b4b0a5"/>
+<text x="16" y="119" font-size="11" fill="#bdb9b0">1 of 4 requirements matched</text>
+</g>
+<g transform="translate(304 63)">
+<rect width="264" height="130" rx="7" fill="url(#paper)"/>
+<text x="16" y="25" font-family="monospace" font-size="11" letter-spacing="1" fill="#57554e">02 / AFTER CONFIRMATION</text>
+<text x="14" y="81" font-size="52" font-weight="700" fill="#141414" letter-spacing="-3">100%</text>
+<rect x="16" y="97" width="232" height="5" rx="2.5" fill="#252522"/>
+<text x="16" y="119" font-size="11" fill="#41403b">4 of 4 requirements matched</text>
+</g>
+<path d="M281 128h21m-7-7 7 7-7 7" fill="none" stroke="#d9d5cb" stroke-width="1.5"/>
+<g transform="translate(20 208)">
+<rect width="548" height="104" rx="7" fill="#1d1d1b" stroke="#464540"/>
+<text x="15" y="24" font-family="monospace" font-size="11" letter-spacing="1.4" fill="#aaa69c">03 / BLIND CHALLENGE ARENA</text>
+<g transform="translate(15 39)" stroke="#d9d6cc" fill="none" stroke-width="1.4">
+<g transform="translate(0 0)"><rect width="29" height="29" rx="5" fill="#32322e" stroke="#646158"/><path d="m7 14 5 5 10-11" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(37 0)"><rect width="29" height="29" rx="5" fill="#32322e" stroke="#646158"/><path d="m7 14 5 5 10-11" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(74 0)"><rect width="29" height="29" rx="5" fill="#32322e" stroke="#646158"/><path d="m7 14 5 5 10-11" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(111 0)"><rect width="29" height="29" rx="5" fill="#32322e" stroke="#646158"/><path d="m7 14 5 5 10-11" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<text x="178" y="62" font-size="23" font-weight="700" fill="#eeeae0">4 / 4</text>
+<text x="15" y="90" font-size="11" fill="#bdb9b0">Answers and supporting citations matched</text>
+<path d="M364 15v74" stroke="#494841"/>
+<text x="380" y="49" font-size="31" font-weight="700" fill="#eeeae0">+75 pp</text>
+<text x="380" y="74" font-size="11" fill="#bdb9b0">Recovery change</text>
+</g>
+<text x="20" y="338" font-family="monospace" font-size="10" fill="#99958c">ILLUSTRATED RESULTS · NOT A PRODUCT SCREENSHOT</text>
+</g>
+<path d="M56 467H1384" stroke="#77746c" stroke-opacity=".46"/>
+<g font-family="monospace" font-size="12" letter-spacing="1.2" fill="#b7b3a9"><text x="56" y="493">AI GATEWAY + NETLIFY DATABASE</text><text x="720" y="493" text-anchor="middle">ANVI NARRATION</text><text x="1384" y="493" text-anchor="end">OPEN ON GOOGLE DRIVE ↗</text></g>
+</g></svg>
