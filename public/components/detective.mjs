@@ -23,6 +23,36 @@ import { rememberInvestigation, clearInvestigation } from '../lib/investigation-
 import { icon } from '../lib/icons.mjs';
 import { element } from '../lib/evidence.mjs';
 
+export function buildAuthorBrief(source, data) {
+  const rank = {critical: 0, high: 1, medium: 2, low: 3};
+  const findings = [...data.findings].sort((a, b) =>
+    (rank[a.severity] ?? 4) - (rank[b.severity] ?? 4)
+  );
+  const lines = [
+    'CONTEXTHEIST | HANDOVER CLARIFICATION BRIEF',
+    `Investigation: ${source.title || 'Untitled handover'}`,
+    `AI provider: ${data.provider || 'Configured AI provider'}`,
+    `Findings: ${findings.length}`,
+    '',
+    'Review these AI-suggested questions with the handover author.',
+    'They are not verified operational facts. Provide confirmed answers,',
+    'then retest the original evidence contract. Share only authorized data.',
+    ''
+  ];
+  if (!findings.length) lines.push('No substantive questions were reported. This does not establish completeness.');
+  findings.forEach((finding, index) => {
+    lines.push(
+      `${index + 1}. [${String(finding.severity).toUpperCase()}] ${finding.title}`,
+      `Question: ${finding.question}`,
+      `Why it matters: ${finding.impact}`,
+      `Source status: ${finding.evidenceStatus === 'source_matched' ? 'Quotation matched; interpretation requires review' : 'Requires review'}`,
+      'Confirmed answer: ____________________',
+      ''
+    );
+  });
+  return lines.join('\n');
+}
+
 export function mountDetective(container) {
   container.classList.add('detective-console');
   container.dataset.busy = 'false';
@@ -116,6 +146,11 @@ export function mountDetective(container) {
         Export intelligence
       </button>
 
+      <button id="detectiveBrief" class="secondary" disabled>
+        ${icon('document')}
+        Copy author briefing
+      </button>
+
     </div>
 
     <div
@@ -170,10 +205,19 @@ export function mountDetective(container) {
 
   const runButton = $('#detectiveRun');
   const exportButton = $('#detectiveExport');
+  const briefButton = $('#detectiveBrief');
   const status = $('#detectiveStatus');
 
   let latest = null;
   let sourceSnapshot = null;
+  let expectedNotes = null;
+
+  function matchesWorkspace(notes) {
+    return sourceSnapshot !== null &&
+      document.getElementById('title').value === sourceSnapshot.title &&
+      document.getElementById('checks').value === sourceSnapshot.contract &&
+      document.getElementById('notes').value.trim() === notes;
+  }
 
   function updateStatus(message, error = false) {
     status.textContent = message;
@@ -364,6 +408,12 @@ export function mountDetective(container) {
           return;
         }
 
+        if (!matchesWorkspace(expectedNotes)) {
+          repairStatus.textContent =
+            'The handover changed after this investigation. Run a fresh AI investigation before applying this repair.';
+          return;
+        }
+
         const notes = document.getElementById('notes');
 
         const addition =
@@ -377,6 +427,7 @@ export function mountDetective(container) {
         }
 
         notes.value += addition;
+        expectedNotes = notes.value.trim();
 
         notes.dispatchEvent(new Event('input', {
           bubbles: true
@@ -440,9 +491,11 @@ export function mountDetective(container) {
 
     latest = null;
     sourceSnapshot = null;
+    expectedNotes = null;
     clearInvestigation();
 
     exportButton.disabled = true;
+    briefButton.disabled = true;
 
     $('#detectiveOutput').hidden = true;
 
@@ -486,11 +539,21 @@ export function mountDetective(container) {
         contract: payload.contract
       };
 
+      expectedNotes = sourceSnapshot.notes;
+
+      if (!matchesWorkspace(expectedNotes)) {
+        latest = null;
+        sourceSnapshot = null;
+        expectedNotes = null;
+        throw new Error('The handover changed while AI was investigating. Run a fresh investigation.');
+      }
+
       rememberInvestigation(sourceSnapshot, latest);
 
       render(data);
 
       exportButton.disabled = false;
+      briefButton.disabled = false;
 
       updateStatus(
         'Investigation complete. Source quotations matched ' +
@@ -502,6 +565,29 @@ export function mountDetective(container) {
 
     } finally {
       setBusy(false);
+    }
+  };
+
+  briefButton.onclick = async () => {
+    if (!latest || !sourceSnapshot) return;
+
+    if (!matchesWorkspace(sourceSnapshot.notes)) {
+      updateStatus('The handover has changed. Run a fresh AI investigation before sharing an author briefing.', true);
+      return;
+    }
+
+    const briefing = buildAuthorBrief(sourceSnapshot, latest);
+    try {
+      await navigator.clipboard.writeText(briefing);
+      updateStatus('Author briefing copied. Review the suggested questions before sharing.');
+    } catch {
+      const url = URL.createObjectURL(new Blob([briefing], { type: 'text/plain' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'contextheist-author-briefing.txt';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      updateStatus('Clipboard unavailable. Author briefing downloaded instead.');
     }
   };
 
