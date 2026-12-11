@@ -25,5 +25,5 @@
   "share_url": "https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb",
   "independent_widget_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/",
   "current_guide_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/",
-  "current_guide_provider": "device speech / optional Kokoro Heart"
+  "current_guide_provider": "Kokoro-82M live on-device speech, Bella default; selectable Heart, Sarah, Emma; manual device fallback"
 }

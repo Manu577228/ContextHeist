@@ -1,6 +1,6 @@
 # ARIA — ContextHeist Evidence Intelligence Ambassador
 
-ARIA is an optional read-only documentation companion, separate from the AI Context Detective. ARIA now uses independent browser speech with optional Kokoro Heart neural voice. No ElevenLabs calls or API keys are needed by the new guide.
+ARIA is an optional read-only documentation companion, separate from the AI Context Detective. ARIA now defaults to live, on-device Kokoro neural speech (Bella, Heart, Sarah or Emma). No ElevenLabs calls or API keys are needed by the new guide.
 
 [Watch the complete 4K Anvi-narrated demo](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link) · [Main README](../README.md) · [Agent configuration](ambassador/agent-config.json) · [Agent prompt](ambassador/prompt.md)
 
@@ -35,6 +35,6 @@ ARIA is an optional read-only documentation companion, separate from the AI Cont
 
 ## Voice configuration
 
-The independent guide uses source-linked topic lookup and speech synthesis. Select a topic, type a question, or use microphone input where supported. Device speech is immediate where available; choose a preferred installed English voice in the menu. Optional [Kokoro Heart](https://github.com/hexgrad/kokoro) is an open-weight neural voice that downloads its model at first use and runs in the browser. If that fails, device speech remains available. If neither speech path works, the answer remains readable. This is not an unrestricted generative LLM. No changes are made to the historical ElevenLabs account configuration. Audio quality and live microphone behavior require an actual device test.
+The independent guide uses source-linked topic lookup and speech synthesis. Select a topic, type a question, or use microphone input where supported. [Kokoro](https://github.com/hexgrad/kokoro) synthesizes fresh audio per answer in a browser Web Worker. The first request downloads model files; Bella is selected by default and three other neural female voices are available. Device speech is a manually selected fallback, never an automatic substitution. If neither speech path works, the answer remains readable. This is not an unrestricted generative LLM. No changes are made to the historical ElevenLabs account configuration. Audio quality and live microphone behavior require an actual device test.
 
 The original demo and Netlify submission remain unchanged. ARIA must never claim access to private handover content or execute application actions.

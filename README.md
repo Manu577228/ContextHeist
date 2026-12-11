@@ -19,7 +19,7 @@
 
 <p align="center"><a href="https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Independent spoken documentation guide."></a></p>
 
-**[Talk to ARIA — independent voice guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. ARIA retrieves curated, source-linked answers and reads them aloud using device speech or optional open-weight Kokoro Heart neural speech. No ElevenLabs dependency or visitor API key. Voice and microphone availability vary by device; typed questions remain available. This separate documentation companion does not change the submitted Netlify application. ARIA is separate from the submitted application's AI Detective.
+**[Talk to ARIA — live neural voice](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. ARIA retrieves curated, source-linked answers and synthesizes speech live on your device using Kokoro neural voices. Bella is the default; Heart, Sarah and Emma are selectable. No prerecorded answers or automatic robotic device fallback. No ElevenLabs dependency or visitor API key. First use downloads the neural model; browser support and inference time vary. Typed questions remain available. This separate documentation companion does not change the submitted Netlify application. ARIA is separate from the submitted application's AI Detective.
 
 ## Why ContextHeist
 
