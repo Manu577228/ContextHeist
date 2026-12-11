@@ -20,8 +20,14 @@ function mount(){
    const a=anchor('',hash,'nav-link');a.innerHTML=icon(symbol);a.append(el('span','',name));sidebar.insertBefore(a,navFooter);
  }
  const drawerTitle=el('div','studio-drawer-title','Navigate workspace');sidebar.prepend(drawerTitle);
+ const menuGrid=el('div','cinema-menu-grid'),primary=el('div','cinema-menu-primary'),tools=el('div','cinema-menu-tools');
+ primary.append(el('span','cinema-menu-kicker','01 / EXPLORE CONTEXTHEIST'));tools.append(el('span','cinema-menu-kicker','02 / INVESTIGATION TOOLS'));
+ const featured=['#overview','#signature-about','#studio-process','#studio-tools','#guidedDemo'];
+ for(const hash of featured){const a=sidebar.querySelector('a[href="'+hash+'"]');if(a)primary.append(a)}
+ for(const a of [...sidebar.querySelectorAll(':scope > a')])tools.append(a);
+ menuGrid.append(primary,tools);sidebar.insertBefore(menuGrid,navFooter);
  const backdrop=el('div','studio-menu-backdrop');backdrop.hidden=true;backdrop.setAttribute('aria-hidden','true');document.body.append(backdrop);
- function open(v){sidebar.hidden=!v;backdrop.hidden=!v;menu.setAttribute('aria-expanded',String(v));menu.setAttribute('aria-label',v?'Close navigation':'Open navigation');menu.title=v?'Close navigation':'Open navigation';if(v)sidebar.querySelector('a')?.focus({preventScroll:true});}
+ function open(v){sidebar.hidden=!v;backdrop.hidden=!v;document.body.classList.toggle('cinema-menu-open',v);menu.setAttribute('aria-expanded',String(v));menu.setAttribute('aria-label',v?'Close navigation':'Open navigation');menu.title=v?'Close navigation':'Open navigation';if(v)sidebar.querySelector('a')?.focus({preventScroll:true});}
  menu.onclick=()=>{const wasOpen=!sidebar.hidden;open(!wasOpen);if(wasOpen)menu.focus()};
  sidebar.addEventListener('click',e=>{if(e.target.closest('a')){open(false);menu.focus({preventScroll:true})}});
  backdrop.onclick=()=>{open(false);menu.focus({preventScroll:true})};
