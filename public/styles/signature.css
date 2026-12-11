@@ -497,3 +497,5 @@ body[data-signature-motion=off] .cinema-wallpaper{transition:none!important;anim
 .cinema-edition .cinema-curtain{background:#101622;box-shadow:0 0 0 2px #4285ff}
 .cinema-edition .cinema-curtain-mark{color:#fff}
 @media(max-width:760px){.cinema-scroll-hint{position:absolute;bottom:100%;left:12px;padding:5px 9px;background:#111219b0;font-size:8px}}
+
+.cinema-edition .hero.vi-hero{background-color:#111219}

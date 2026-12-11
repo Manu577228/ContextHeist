@@ -34,8 +34,8 @@
 
   background: linear-gradient(
     145deg,
-    rgba(30,30,30,.98),
-    rgba(12,12,12,.98)
+    rgba(30, 30, 30,.98),
+    rgba(12, 12, 12,.98)
   );
 
   backdrop-filter: blur(35px);

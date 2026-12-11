@@ -48,7 +48,7 @@ try{
    assert.equal(await page.locator('.cinema-wallpaper.is-active').getAttribute('data-wallpaper'),'discover');
    assert.ok(await page.locator('.cinema-wallpapers').evaluate(el=>Math.abs(el.getBoundingClientRect().width-el.parentElement.getBoundingClientRect().width)<2),'Wallpapers cover the hero');
    assert.equal(await page.locator('.vi-stage canvas').isVisible(),true);
-   assert.equal(await page.locator('.hero.vi-hero').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 20, 25)');
+   assert.equal(await page.locator('.hero.vi-hero').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 18, 25)');
    assert.equal(await page.locator('.sig-about').count(),1);
    assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
    await page.locator('.sig-motion').click();

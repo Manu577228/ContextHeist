@@ -30,7 +30,7 @@
   background-image:
     radial-gradient(
       circle,
-      rgba(255,255,255,.09) 1px,
+      rgba(255, 255, 255,.09) 1px,
       transparent 1px
     );
 
@@ -73,7 +73,7 @@
     2.4s linear infinite;
 
   filter: drop-shadow(
-    0 0 3px rgba(255,255,255,.45)
+    0 0 3px rgba(255, 255, 255,.45)
   );
 }
 

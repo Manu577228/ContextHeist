@@ -85,11 +85,11 @@
 
 @keyframes signal {
   0%,100% {
-    box-shadow: 0 0 0 0 rgba(255,255,255,.25);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255,.25);
   }
 
   50% {
-    box-shadow: 0 0 0 7px rgba(255,255,255,0);
+    box-shadow: 0 0 0 7px rgba(255, 255, 255,0);
   }
 }
 
