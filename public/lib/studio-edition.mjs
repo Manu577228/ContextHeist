@@ -12,16 +12,16 @@ function mount(){
  const nav=el('nav','studio-header-links');nav.setAttribute('aria-label','Main website');
  [['Home','#overview'],['Process','#studio-process'],['Workspace','#studio-tools'],['Vault','#vault']].forEach(([name,hash],i)=>{const a=anchor(name,hash);a.append(el('small','','0'+(i+1)));nav.append(a)});
  top.prepend(brand,nav);
- const menu=el('button','studio-menu');menu.type='button';sidebar.id='studio-menu-panel';menu.setAttribute('aria-controls',sidebar.id);menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menu +');menu.title='Open navigation';
+ const menu=el('button','studio-menu');menu.type='button';sidebar.id='studio-menu-panel';menu.setAttribute('aria-controls',sidebar.id);menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.title='Open navigation';
  const bars=el('span','studio-hamburger');bars.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)bars.append(el('i'));menu.append(bars);top.append(menu);sidebar.hidden=true;
  // Keep the complete navigation in a single compact, keyboard-accessible drawer.
  const navFooter=sidebar.querySelector('.sidebar-footer');
- for(const [name,hash,symbol] of [['Guided case','#guidedDemo','fingerprint'],['Investigation process','#studio-process','network'],['Full workspace','#studio-tools','dashboard']]){
+ for(const [name,hash,symbol] of [['Guided case','#guidedDemo','fingerprint'],['About ContextHeist','#signature-about','sparkles'],['Investigation process','#studio-process','network'],['Full workspace','#studio-tools','dashboard']]){
    const a=anchor('',hash,'nav-link');a.innerHTML=icon(symbol);a.append(el('span','',name));sidebar.insertBefore(a,navFooter);
  }
  const drawerTitle=el('div','studio-drawer-title','Navigate workspace');sidebar.prepend(drawerTitle);
  const backdrop=el('div','studio-menu-backdrop');backdrop.hidden=true;backdrop.setAttribute('aria-hidden','true');document.body.append(backdrop);
- function open(v){sidebar.hidden=!v;backdrop.hidden=!v;menu.setAttribute('aria-expanded',String(v));menu.setAttribute('aria-label',v?'Close navigation':'Menu +');menu.title=v?'Close navigation':'Open navigation';if(v)sidebar.querySelector('a')?.focus({preventScroll:true});}
+ function open(v){sidebar.hidden=!v;backdrop.hidden=!v;menu.setAttribute('aria-expanded',String(v));menu.setAttribute('aria-label',v?'Close navigation':'Open navigation');menu.title=v?'Close navigation':'Open navigation';if(v)sidebar.querySelector('a')?.focus({preventScroll:true});}
  menu.onclick=()=>{const wasOpen=!sidebar.hidden;open(!wasOpen);if(wasOpen)menu.focus()};
  sidebar.addEventListener('click',e=>{if(e.target.closest('a')){open(false);menu.focus({preventScroll:true})}});
  backdrop.onclick=()=>{open(false);menu.focus({preventScroll:true})};
