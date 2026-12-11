@@ -80,7 +80,7 @@ function mountKineticExperience() {
 function mountCinema(hero,stage){
  const copy=hero.querySelector('.vi-copy'),heading=copy.querySelector('h1'),description=copy.querySelector('p'),eyebrow=copy.querySelector('.eyebrow'),actions=copy.querySelectorAll('.vi-cta a');
  const chapters=[
-  {id:'discover',label:'Discover',kicker:'01 / THE INVISIBLE COST OF LOST KNOWLEDGE',lines:['Nothing','important','gets lost.'],accent:'lost.',description:'Every handover leaves a shadow. Find the missing context, follow the evidence and recover the knowledge that makes work possible.',action:'Enter the investigation',href:'#studio-tools',secondary:'Explore guided case',secondaryHref:'#guidedDemo'},
+  {id:'discover',label:'Discover',kicker:'01 / THE INVISIBLE COST OF LOST KNOWLEDGE',lines:['Nothing','important','gets lost.'],accent:'lost.',description:'Every handover leaves a shadow. Find the missing context, follow the evidence and recover the knowledge that makes work possible.',action:'Enter the investigation',href:'#studio',secondary:'Explore guided case',secondaryHref:'#guidedDemo'},
   {id:'investigate',label:'Investigate',kicker:'02 / NETLIFY AI GATEWAY',lines:['Follow','the missing','context.'],accent:'context.',description:'Go beyond literal checks. Let the AI Detective identify ambiguous instructions, surface dependencies and formulate questions for the handover author.',action:'Meet the AI Detective',href:'#detective',secondary:'Inspect evidence',secondaryHref:'#knowledgeGraph'},
   {id:'recover',label:'Recover',kicker:'03 / VERIFIED KNOWLEDGE RECOVERY',lines:['Recover','what matters.','Prove it.'],accent:'Prove it.',description:'Lock a baseline. Add human-confirmed clarifications. Retest the same evidence contract and preserve the investigation in your Intelligence Vault.',action:'Explore repair intelligence',href:'#repair',secondary:'Open the Vault',secondaryHref:'#vault'}
  ];
@@ -118,14 +118,94 @@ function mountCinema(hero,stage){
  controls.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));buttons[current].focus()}});
  document.addEventListener('contextheist:motion',()=>{if(document.body.dataset.signatureMotion==='off'){transition?.cancel();featureArt.getAnimations?.().forEach(a=>a.cancel())}});
  show(0,true);
- // A nonblocking diagonal wipe when entering a real section. Navigation itself is never delayed.
- const curtain=el('div','cinema-curtain');curtain.setAttribute('aria-hidden','true');document.body.append(curtain);
- let wipe=null;
- document.addEventListener('contextheist:motion',()=>{if(document.body.dataset.signatureMotion==='off')wipe?.cancel()});
- window.addEventListener('hashchange',()=>{
-  if(reduced.matches||document.body.dataset.signatureMotion==='off'||typeof curtain.animate!=='function')return;
-  wipe?.cancel();wipe=curtain.animate([{transform:'translateY(110%) skewY(-7deg)'},{transform:'translateY(-110%) skewY(-7deg)'}],{duration:570,easing:'cubic-bezier(.65,0,.25,1)'});
- });
+
+}
+
+
+/** Page-level navigation: keep one mounted investigation, expose only the selected view. */
+function mountPageExperience(){
+ const workspace=document.querySelector('.workspace'),body=document.body;
+ const grid=workspace.querySelector(':scope > .grid'),top=workspace.querySelector(':scope > .topbar');
+ if(!grid||!top)return;
+ const routes=[
+  ['overview','Home','The knowledge investigation engine'],
+  ['signature-about','About','Why context matters'],
+  ['studio-process','Process','Follow the investigation workflow'],
+  ['guidedDemo','Guided case','A fictional interactive investigation'],
+  ['studio-tools','All tools','Complete investigation workspace'],
+  ['studio','Handover Studio','Capture the source and define the evidence contract.'],
+  ['evidence','Evidence Lab','Inspect the actual evidence matches and missing requirements.'],
+  ['detective','AI Context Detective','Investigate ambiguous instructions using Netlify AI Gateway.'],
+  ['knowledgeGraph','Knowledge Graph','Inspect the connections between source lines and requirements.'],
+  ['repair','Repair Intelligence','Lock the baseline, repair the source and compare the result.'],
+  ['reports','Verification Report','Review and export the measured evidence coverage.'],
+  ['arena','Blind Challenge Arena','Answer independently and verify against source citations.'],
+  ['vault','Intelligence Vault','Save and revisit investigation snapshots using Netlify Database.']
+ ];
+ const definitions=new Map(routes.map(([id,title,description])=>[id,{title,description}]));
+ const flow=['studio','evidence','detective','knowledgeGraph','repair','reports','arena','vault'];
+ const topChild=node=>{while(node&&node.parentElement!==workspace)node=node.parentElement;return node};
+ const byId=id=>document.getElementById(id);
+ const tools=flow.map(byId).filter(Boolean);
+ const mounts=new Set(tools.map(topChild).filter(Boolean));
+ const guide=byId('guidedDemo'),guideMount=topChild(guide);
+ const homeNodes=new Set([byId('overview'),byId('vi-stats'),workspace.querySelector('.studio-masthead'),workspace.querySelector('.studio-ticker')].map(topChild).filter(Boolean));
+ const processNodes=new Set([byId('studio-process'),workspace.querySelector('.atelier-rail'),workspace.querySelector('.atelier-bento')].map(topChild).filter(Boolean));
+ const allHeader=byId('studio-tools'),about=byId('signature-about'),footer=workspace.querySelector('.studio-footer');
+ const header=el('section','cinema-page-header'),kicker=el('div','cinema-page-kicker'),title=el('h1','cinema-page-title'),desc=el('p','cinema-page-description');
+ header.id='cinema-page-heading';header.tabIndex=-1;header.append(kicker,title,desc);top.after(header);
+ const nav=el('nav','cinema-page-nav');nav.setAttribute('aria-label','Investigation page navigation');
+ const prev=link('← Home','#overview'),next=link('All tools ↗','#studio-tools'),all=link('All tools','#studio-tools');nav.append(prev,all,next);if(footer)footer.before(nav);else workspace.append(nav);
+ const curtain=el('div','cinema-curtain');curtain.setAttribute('aria-hidden','true');curtain.append(el('span','cinema-curtain-mark','ContextHeist.'));body.append(curtain);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let transition=null,current=null;
+ const movable=Array.from(workspace.children).filter(n=>n!==top&&n!==header&&n!==nav&&n!==footer);
+ const setVisible=(node,on)=>node.toggleAttribute('data-page-hidden',!on);
+ function render(id,initial=false){
+  const def=definitions.get(id);if(!def)return;
+  current=id;body.dataset.cinemaPage=id;
+  const home=id==='overview',process=id==='studio-process',full=id==='studio-tools',isTool=flow.includes(id),guided=id==='guidedDemo';
+  for(const n of movable)setVisible(n,home?homeNodes.has(n):process?processNodes.has(n):id==='signature-about'?n===about:guided?n===guideMount:full?mounts.has(n)||n===allHeader||n===guideMount:isTool?n===topChild(byId(id)):false);
+  for(const n of [...grid.children])setVisible(n,full||n===byId(id));
+  if(full)for(const n of [...grid.children])setVisible(n,true);
+  grid.classList.toggle('cinema-single-tool',isTool);
+  header.hidden=home;nav.hidden=home;
+  kicker.textContent=isTool?'INVESTIGATION / '+String(flow.indexOf(id)+1).padStart(2,'0')+' OF '+String(flow.length).padStart(2,'0'):'CONTEXTHEIST / '+def.title.toUpperCase();
+  title.textContent=def.title;desc.textContent=def.description;
+  const index=flow.indexOf(id),before=index>0?flow[index-1]:'overview',after=index>=0&&index<flow.length-1?flow[index+1]:id==='studio-tools'?'studio':id==='signature-about'?'studio-process':id==='studio-process'?'studio':id==='guidedDemo'?'studio':'overview';
+  prev.href='#'+before;prev.textContent='← '+definitions.get(before).title;next.href='#'+after;next.textContent=definitions.get(after).title+' →';
+  document.title=home?'ContextHeist — Knowledge Intelligence':def.title+' | ContextHeist';
+  if(!initial){window.scrollTo({top:0,left:0,behavior:'instant'});(home?byId('overview'):header)?.focus({preventScroll:true})}
+ }
+ function navigate(initial=false){
+  const hash=location.hash.slice(1),id=definitions.has(hash)?hash:'overview';
+  if(id===current)return;
+  transition?.cancel();
+  const animate=!initial&&!reduce.matches&&body.dataset.signatureMotion!=='off'&&typeof curtain.animate==='function';
+  if(!animate){render(id,initial);return}
+  // Cover the old page, switch the actual visible tool, then uncover the new page.
+  const entering=curtain.animate([{transform:'translateY(120%) skewY(-7deg)'},{transform:'translateY(0) skewY(-7deg)'}],{duration:280,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+  transition=entering;
+  entering.onfinish=()=>{
+   if(transition!==entering)return;
+   render(id);const leaving=curtain.animate([{transform:'translateY(0) skewY(-7deg)'},{transform:'translateY(-120%) skewY(-7deg)'}],{duration:440,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+   transition=leaving;entering.cancel();leaving.onfinish=()=>{if(transition===leaving){leaving.cancel();transition=null}};
+  };
+ }
+ document.addEventListener('contextheist:motion',()=>{if(body.dataset.signatureMotion==='off'){transition?.cancel();transition=null;navigate(true)}});
+ reduce.addEventListener?.('change',()=>{if(reduce.matches){transition?.cancel();transition=null;navigate(true)}});
+ window.addEventListener('hashchange',()=>navigate());
+ // Keep the guided coach mounted outside the page it was launched from.
+ const coach=byId('demoCoach');if(coach)body.append(coach);
+ // Existing repair buttons focus the editor; reveal that editor first when using a separate view.
+ document.addEventListener('click',event=>{
+  const button=event.target.closest?.('#results button');if(!button||button.textContent.trim()!=='Repair notes'||current!=='evidence')return;
+  location.hash='#studio';
+ },true);
+ // A global motion toggle remains available on every page, including dedicated tools.
+ const motion=workspace.querySelector('.sig-motion');if(motion){motion.classList.add('cinema-global-motion');top.insertBefore(motion,top.querySelector('.studio-menu'))}
+ byId('overview').tabIndex=-1;
+ body.classList.add('cinema-pages');navigate(true);
 }
 
 function mount(){
@@ -150,6 +230,7 @@ function mount(){
  for(const [i,card] of Array.from(cards.children).entries()){const a=link('',card.getAttribute('href'));a.append(el('small','',String(i+1).padStart(2,'0')),el('span','',card.querySelector('h3').textContent),el('b','','↗'));list.append(a)}
  index.append(list);cards.after(index);
  mountCinema(hero,stage);
+ mountPageExperience();
  mountKineticExperience();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
