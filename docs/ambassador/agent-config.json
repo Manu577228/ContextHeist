@@ -20,8 +20,10 @@
     "https://github.com/Manu577228/ContextHeist/blob/c91b53705e7fcbff04fc3c2cbfcd797e7b0b499e/public/engine.mjs"
   ],
   "prompt_file": "prompt.md",
-  "status": "Agent configured and main branch republished after initialization error; live microphone retest pending.",
+  "status": "Historical ElevenLabs configuration retained; independent browser speech guide is the current README entry point.",
   "agent_id": "agent_6901m9hy53knfccr5n6tsrwngfpb",
   "share_url": "https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb",
-  "independent_widget_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"
+  "independent_widget_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/",
+  "current_guide_url": "https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/",
+  "current_guide_provider": "device speech / optional Kokoro Heart"
 }

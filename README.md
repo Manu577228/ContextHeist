@@ -17,9 +17,9 @@
 ---
 
 
-<p align="center"><a href="https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Anvi voice guide."></a></p>
+<p align="center"><a href="https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/"><img src="docs/assets/contextheist-dossier/aria-ambassador.svg" width="100%" alt="ARIA — ContextHeist evidence intelligence ambassador. Independent spoken documentation guide."></a></p>
 
-**[Open ARIA's Anvi voice guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** [Direct ElevenLabs conversation](https://elevenlabs.io/app/talk-to?agent_id=agent_6901m9hy53knfccr5n6tsrwngfpb) · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. Anvi voice is configured on ElevenLabs; the main branch was republished after an initialization error. Live audio retest is pending. The independent voice guide is hosted separately from the submitted Netlify application. Public calls consume the owner's ElevenLabs allowance; do not enter secrets. ARIA is separate from the submitted application's AI Detective.
+**[Talk to ARIA — independent voice guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).** · [Written guide](docs/ARIA.md). Explore source-linked answers about the Friday release, evidence verification, AI Gateway and Netlify Database. ARIA retrieves curated, source-linked answers and reads them aloud using device speech or optional open-weight Kokoro Heart neural speech. No ElevenLabs dependency or visitor API key. Voice and microphone availability vary by device; typed questions remain available. This separate documentation companion does not change the submitted Netlify application. ARIA is separate from the submitted application's AI Detective.
 
 ## Why ContextHeist
 
