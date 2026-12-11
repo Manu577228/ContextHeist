@@ -19,6 +19,11 @@ try{
   assert.equal(await page.locator('.studio-brand').count(),1);
   if(await page.locator('body').evaluate(e=>e.classList.contains('signature-edition'))){
    assert.equal(await page.locator('.sig-art').count(),6);
+   assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('eclipse-edition')),true);
+   assert.equal(await page.locator('.eclipse-headline-line').count(),3);
+   assert.equal(await page.locator('.eclipse-orbit-frame span').count(),3);
+   assert.equal(await page.locator('.eclipse-legend').isVisible(),true);
+   assert.equal(await page.locator('.hero.vi-hero').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 18, 25)');
    assert.equal(await page.locator('.sig-about').count(),1);
    assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
    await page.locator('.sig-motion').click();
@@ -128,6 +133,8 @@ try{
  await page.locator('#atelier-theme-toggle').click();
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:'atelier-mobile.png',fullPage:false});
+ assert.ok(await page.locator('.vi-copy h1').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Mobile headline fits');
+ assert.equal(await page.locator('.eclipse-stage-tag').isVisible(),true);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile horizontal overflow');
  const mobileMenu=page.locator('button[aria-controls="studio-menu-panel"]');
  await mobileMenu.click();
