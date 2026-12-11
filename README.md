@@ -53,6 +53,11 @@ No separate organizational account is required for the browser workspace. The fi
 
 The new narrated 4K walkthrough follows a fictional Friday release from missing context to verified recovery. English captions accompany the Anvi narration. [Read the synchronized demonstration subtitles](docs/demo/friday-release.srt).
 
+<p align="center">
+  <a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link"><img src="docs/assets/contextheist-dossier/product-demo-cover.svg" width="100%" alt="Watch ContextHeist — complete 4:59 product demo, 4K UHD, Anvi narration and English captions. Opens Google Drive."></a>
+</p>
+<p align="center"><sub>Click the cover to watch the full demonstration on Google Drive.</sub></p>
+
 | Timestamp | What you will see |
 | :--- | :--- |
 | 00:00–00:50 | Guided case, Handover Studio and original 25% evidence coverage |
@@ -63,8 +68,6 @@ The new narrated 4K walkthrough follows a fictional Friday release from missing 
 | 03:30–04:09 | Save and revisit the Friday release snapshot in Intelligence Vault |
 | 04:09–04:26 | Repair Studio stability retest: 100% → 100%, zero regressions |
 | 04:26–04:59 | Dedicated workspace views and exportable verification results |
-
-<p align="center"><a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link"><img src="https://img.shields.io/badge/WATCH_FULL_DEMO-4%3A59_%7C_4K_UHD-2563EB?style=for-the-badge&amp;logo=googledrive&amp;logoColor=white" alt="Watch the full 4K narrated demonstration"></a></p>
 
 **[Watch the complete five-minute demo on Google Drive](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link)** — Anvi narration, animated English subtitles, and a recorded end-to-end investigation.
 
