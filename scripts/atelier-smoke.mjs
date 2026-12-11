@@ -48,7 +48,7 @@ try{
    assert.equal(await page.locator('.cinema-wallpaper.is-active').getAttribute('data-wallpaper'),'discover');
    assert.ok(await page.locator('.cinema-wallpapers').evaluate(el=>Math.abs(el.getBoundingClientRect().width-el.parentElement.getBoundingClientRect().width)<2),'Wallpapers cover the hero');
    assert.equal(await page.locator('.vi-stage canvas').isVisible(),true);
-   assert.equal(await page.locator('.hero.vi-hero').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 18, 25)');
+   assert.equal(await page.locator('.hero.vi-hero').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(17, 20, 25)');
    assert.equal(await page.locator('.sig-about').count(),1);
    assert.equal(await page.locator('body').getAttribute('data-signature-motion'),'off');
    await page.locator('.sig-motion').click();
@@ -233,6 +233,15 @@ try{
   await motionPage.locator('.cinema-wallpaper.is-active').waitFor();
   await motionPage.waitForFunction(()=>document.body.dataset.cinemaPage==='overview');
   assert.equal(await motionPage.locator('#overview').getAttribute('data-chapter'),'discover');
+  await motionPage.clock.fastForward(8100);
+  assert.equal(await motionPage.locator('#overview').getAttribute('data-chapter'),'discover','Scroll is the default, not autoplay');
+  await motionPage.mouse.move(700,420);
+  for(const [delta,chapter] of [[120,'investigate'],[120,'recover'],[-120,'investigate'],[-120,'discover']]){
+    await motionPage.mouse.wheel(0,delta);
+    await motionPage.waitForFunction(ch=>document.getElementById('overview').dataset.chapter===ch,chapter);
+    await motionPage.clock.fastForward(1300);
+  }
+  await motionPage.getByRole('button',{name:'Play homepage slideshow'}).click();
   await motionPage.clock.fastForward(8100);
   await motionPage.waitForFunction(()=>document.getElementById('overview').dataset.chapter==='investigate');
   assert.equal(await motionPage.locator('.cinema-wallpaper.is-active').getAttribute('data-wallpaper'),'investigate');

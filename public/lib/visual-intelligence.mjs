@@ -2,8 +2,8 @@
 import {readWorkspace,matchingEvidence} from './evidence.mjs';
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let ink='#078c43', amber='#dc3545', blue='#1665e7', textColor='#253043', gridColor='#a6b5c44a';
-function sceneTheme(){const d=document.documentElement.dataset.theme==='dark';ink=d?'#43e78e':'#078c43';amber=d?'#ff6878':'#dc3545';blue=d?'#72aaff':'#1665e7';textColor=d?'#e8edf4':'#253043';gridColor=d?'#8297af36':'#a6b5c44a'}
+let ink='#3f72d5', amber='#dc3d3d', blue='#196aff', textColor='#253147', gridColor='#a9b5cb4a';
+function sceneTheme(){const d=document.documentElement.dataset.theme==='dark';ink=d?'#88c8ff':'#3f72d5';amber=d?'#ff7070':'#dc3d3d';blue=d?'#76adff':'#196aff';textColor=d?'#e8edf6':'#253147';gridColor=d?'#8597b836':'#a9b5cb4a'}
 sceneTheme();
 function inspectRows(){
   try{
@@ -20,7 +20,7 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
     const dt=Math.min(32,now-last||16);last=now;
     // The cinematic hero remains dark in both themes; use a dedicated, high-contrast palette.
     const eclipse=hero&&document.body.classList.contains('eclipse-edition');
-    const palette=eclipse?{ink:'#e5c791',amber:'#ff927f',blue:'#bda6e8',text:'#f4eee1',grid:'#e5c79132'}:{ink,amber,blue,text:textColor,grid:gridColor};
+    const palette=eclipse?{ink:'#c9c9c9',amber:'#ff8989',blue:'#9ab4e4',text:'#eeeeee',grid:'#c9c9c932'}:{ink,amber,blue,text:textColor,grid:gridColor};
     if(!paused&&!drag&&!reduced.matches)angle+=dt*(eclipse?.00039:.00022);
     const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
     if(!w||!h)return;
