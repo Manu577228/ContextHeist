@@ -152,7 +152,7 @@ export function mountDemo(container) {
     </div>
   `;
 
-  const $ = selector => container.querySelector(selector);
+  const $ = selector => document.getElementById(selector.slice(1));
 
   let step = 0;
   let active = false;
