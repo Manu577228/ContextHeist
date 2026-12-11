@@ -75,6 +75,14 @@ ContextHeist makes that gap inspectable. Define what should be known, find suppo
 
 The guided case is designed to work without AI credits. For a separate live semantic demonstration, consent to AI processing and run the Detective on synthetic notes. AI output can vary, so review the findings rather than promising a particular response.
 
+### Author clarification briefing
+
+After a live AI investigation, select **Copy author briefing** to turn the Detective's findings into a prioritized, human-readable question list for the handover author. The briefing includes severity, the question, operational impact, source-match status and space for confirmed answers. It copies to the clipboard, with a plain-text download fallback. It deliberately excludes the full raw notes, but generated questions may still contain source details; review before sharing.
+
+If the source changes, refresh the investigation before sharing a briefing. Confirmed repairs also reject a changed workspace, while allowing successive clarifications from the same investigation. This preserves the distinction between AI suggestions and human-confirmed information.
+
+`npm test` now invokes the Node regression suite, including author-briefing tests. The historical test counts below refer to their stated checkpoints.
+
 ### A real demonstration record — fictional Project Phoenix
 
 <p><img src="docs/assets/contextheist-dossier/recovery.svg" width="100%" alt="Project Phoenix: 6 of 12 baseline checks matched; 12 of 12 after repair; 50 percentage point improvement."></p>
