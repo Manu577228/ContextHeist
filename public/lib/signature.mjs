@@ -175,11 +175,11 @@ function mountPageExperience(){
   const index=flow.indexOf(id),before=index>0?flow[index-1]:'overview',after=index>=0&&index<flow.length-1?flow[index+1]:id==='studio-tools'?'studio':id==='signature-about'?'studio-process':id==='studio-process'?'studio':id==='guidedDemo'?'studio':'overview';
   prev.href='#'+before;prev.textContent='← '+definitions.get(before).title;next.href='#'+after;next.textContent=definitions.get(after).title+' →';
   document.title=home?'ContextHeist — Knowledge Intelligence':def.title+' | ContextHeist';
-  if(!initial){window.scrollTo({top:0,left:0,behavior:'instant'});(home?byId('overview'):header)?.focus({preventScroll:true})}
+  if(!initial){window.scrollTo({top:0,left:0,behavior:'instant'});(id==='studio'&&body.dataset.focusEditor==='true'?byId('notes'):home?byId('overview'):header)?.focus({preventScroll:true});delete body.dataset.focusEditor}
  }
  function navigate(initial=false){
   const hash=location.hash.slice(1),id=definitions.has(hash)?hash:'overview';
-  if(id===current)return;
+  if(id===current){transition?.cancel();transition=null;return;}
   transition?.cancel();
   const animate=!initial&&!reduce.matches&&body.dataset.signatureMotion!=='off'&&typeof curtain.animate==='function';
   if(!animate){render(id,initial);return}
@@ -200,7 +200,7 @@ function mountPageExperience(){
  // Existing repair buttons focus the editor; reveal that editor first when using a separate view.
  document.addEventListener('click',event=>{
   const button=event.target.closest?.('#results button');if(!button||button.textContent.trim()!=='Repair notes'||current!=='evidence')return;
-  location.hash='#studio';
+  body.dataset.focusEditor='true';location.hash='#studio';
  },true);
  // A global motion toggle remains available on every page, including dedicated tools.
  const motion=workspace.querySelector('.sig-motion');if(motion){motion.classList.add('cinema-global-motion');top.insertBefore(motion,top.querySelector('.studio-menu'))}
