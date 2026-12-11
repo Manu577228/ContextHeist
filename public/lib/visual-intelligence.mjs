@@ -18,7 +18,10 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
   const draw=(now=0)=>{
     frame=0;if(!visible||!enabled)return;
     const dt=Math.min(32,now-last||16);last=now;
-    if(!paused&&!drag&&!reduced.matches)angle+=dt*.00022;
+    // The cinematic hero remains dark in both themes; use a dedicated, high-contrast palette.
+    const eclipse=hero&&document.body.classList.contains('eclipse-edition');
+    const palette=eclipse?{ink:'#d6ff59',amber:'#ff927f',blue:'#b19bff',text:'#e2e3ef',grid:'#b5a5ff32'}:{ink,amber,blue,text:textColor,grid:gridColor};
+    if(!paused&&!drag&&!reduced.matches)angle+=dt*(eclipse?.00039:.00022);
     const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
     if(!w||!h)return;
     const dpr=Math.min(devicePixelRatio||1,2);
@@ -34,7 +37,7 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
     const line=(a,b,color,width=1,dash=[])=>{ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([])};
     for(let ring=0;ring<3;ring++){
       const n=80,r=1.12;
-      for(let i=0;i<n;i++){const get=j=>{const a=j/n*Math.PI*2;return ring===0?project(r*Math.cos(a),r*Math.sin(a),0):ring===1?project(r*Math.cos(a),0,r*Math.sin(a)):project(0,r*Math.cos(a),r*Math.sin(a))};line(get(i),get(i+1),gridColor,.7)}
+      for(let i=0;i<n;i++){const get=j=>{const a=j/n*Math.PI*2;return ring===0?project(r*Math.cos(a),r*Math.sin(a),0):ring===1?project(r*Math.cos(a),0,r*Math.sin(a)):project(0,r*Math.cos(a),r*Math.sin(a))};line(get(i),get(i+1),palette.grid,.7)}
     }
     const root=project(0,0,0);
     const n=rows.length;
@@ -42,8 +45,14 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
       const y=n===1?0:1-2*(i+.5)/n,rr=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));
       return {...project(rr*Math.cos(a),y,rr*Math.sin(a)),i,row};
     }).sort((a,b)=>a.z-b.z);
-    for(const p of points){const match=Boolean(p.row.lines.length);line(root,p,match?ink+'75':amber+'90',p.i===selected?2:1,match?[]:[5,7]);
-      if(match&&!paused&&!reduced.matches){const t=(now*.00038+p.i*.17)%1;ctx.beginPath();ctx.fillStyle=ink;ctx.arc(root.x+(p.x-root.x)*t,root.y+(p.y-root.y)*t,2,0,Math.PI*2);ctx.fill()}}
+    for(const p of points){const match=Boolean(p.row.lines.length);line(root,p,match?palette.ink+'75':palette.amber+'90',p.i===selected?2:1,match?[]:[5,7]);
+      if(match&&!paused&&!reduced.matches){const t=(now*.00038+p.i*.17)%1;ctx.beginPath();ctx.fillStyle=palette.ink;ctx.arc(root.x+(p.x-root.x)*t,root.y+(p.y-root.y)*t,eclipse?2.8:2,0,Math.PI*2);ctx.fill()}}
+
+    if(eclipse&&!paused&&!reduced.matches&&n){
+      const pulse=(now*.00045)%1;
+      ctx.save();ctx.globalAlpha=(1-pulse)*.45;ctx.strokeStyle=palette.blue;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.ellipse(root.x,root.y,12+pulse*scale*.7,6+pulse*scale*.35,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
 
     // Layered isometric geometry in projected 3D space. Faces are independently shaded.
     function cube(p,r,color,active=false){
@@ -58,10 +67,10 @@ function scene(canvas,{hero=false,onPick=()=>{}}={}){
     }
     // The central source is a stack of document layers, not a fabricated data node.
     const core=hero?Math.min(35,scale*.30):Math.min(42,scale*.31);
-    for(let k=2;k>=0;k--)cube({...root,y:root.y+k*core*.42},core, k===0?blue:ink,k===2);
-    for(const p of points){const match=Boolean(p.row.lines.length),r=Math.max(6,10*p.p);cube(p,r,match?ink:amber,p.i===selected);
-      ctx.font='600 10px ui-monospace, monospace';ctx.fillStyle=textColor;ctx.textAlign=p.x<cx?'right':'left';ctx.fillText(String(p.i+1).padStart(2,'0'),p.x+(p.x<cx?-r-5:r+5),p.y-5)}
-    ctx.font='700 10px ui-monospace, monospace';ctx.textAlign='center';ctx.fillStyle=textColor;ctx.fillText(n?'SOURCE DOCUMENT':'NO CONTRACT',root.x,root.y+core*2.25+10);
+    for(let k=2;k>=0;k--)cube({...root,y:root.y+k*core*.42},core, k===0?palette.blue:palette.ink,k===2);
+    for(const p of points){const match=Boolean(p.row.lines.length),r=Math.max(6,10*p.p);cube(p,r,match?palette.ink:palette.amber,p.i===selected);
+      ctx.font='600 10px ui-monospace, monospace';ctx.fillStyle=palette.text;ctx.textAlign=p.x<cx?'right':'left';ctx.fillText(String(p.i+1).padStart(2,'0'),p.x+(p.x<cx?-r-5:r+5),p.y-5)}
+    ctx.font='700 10px ui-monospace, monospace';ctx.textAlign='center';ctx.fillStyle=palette.text;ctx.fillText(n?'SOURCE DOCUMENT':'NO CONTRACT',root.x,root.y+core*2.25+10);
     dirty=false;
     if(!paused&&!reduced.matches)frame=requestAnimationFrame(draw);
   };
