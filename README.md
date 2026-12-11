@@ -12,7 +12,7 @@
   <img alt="Netlify Unwrapped 2026" src="https://img.shields.io/badge/NETLIFY_UNWRAPPED-2026-111827?style=for-the-badge">
 </p>
 
-<p align="center"><a href="#demo">Demo</a> · <a href="#why-contextheist">Why ContextHeist</a> · <a href="#product-workspace">Product</a> · <a href="#built-on-netlify">Netlify</a> · <a href="#engineering--verification">Engineering</a> · <a href="#run-locally">Run locally</a></p>
+<p align="center"><a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link">Watch demo</a> · <a href="#demo">Demo guide</a> · <a href="#why-contextheist">Why ContextHeist</a> · <a href="#product-workspace">Product</a> · <a href="#built-on-netlify">Netlify</a> · <a href="#engineering--verification">Engineering</a> · <a href="#run-locally">Run locally</a></p>
 
 ---
 
@@ -53,7 +53,16 @@ The new narrated 4K walkthrough follows a fictional Friday release from missing 
 | 04:09–04:26 | Repair Studio stability retest: 100% → 100%, zero regressions |
 | 04:26–04:59 | Dedicated workspace views and exportable verification results |
 
-**Video availability:** the updated five-minute export has been prepared; its public viewing URL is not yet attached to this repository. [Watch the earlier submission-era walkthrough on Google Drive](https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link) (older interface, approximately 2:30).
+<p align="center"><a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link"><img src="https://img.shields.io/badge/WATCH_FULL_DEMO-4%3A59_%7C_4K_UHD-2563EB?style=for-the-badge&amp;logo=googledrive&amp;logoColor=white" alt="Watch the full 4K narrated demonstration"></a></p>
+
+**[Watch the complete five-minute demo on Google Drive](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link)** — Anvi narration, animated English subtitles, and a recorded end-to-end investigation.
+
+<details>
+<summary>Earlier submission-era walkthrough</summary>
+
+[Original 2:30 walkthrough](https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link) (older interface).
+
+</details>
 
 ### Try it yourself in 90 seconds
 
