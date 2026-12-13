@@ -16,17 +16,6 @@
 
 ---
 
-
-<p align="center"><a href="https://contextheist-voice-guide.vercel.app/"><img src="docs/assets/aria-voice-guide.svg" width="100%" alt="ARIA — ContextHeist obsidian voice guide"></a></p>
-
-## Meet ARIA — ContextHeist evidence ambassador
-
-[**Talk to ARIA — fast Google-preferred voice**](https://contextheist-voice-guide.vercel.app/) · [Voice guide setup and boundaries](docs/VOICE_GUIDE.md) · [Source](ambassador/index.html)
-
-Explore 23 curated answers, 62 selected documentation passages and seven spoken chapters. Google Indian English Female is preferred when available, then Google US English and system voices. No visitor API key or paid TTS integration. Optional Heart mode downloads a model. ARIA is separate from the submitted Netlify application, AI Detective and Vault; it cannot write data. Use fictional or authorized non-sensitive content only.
-
-[Original ARIA neural guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).
-
 ## Why ContextHeist
 
 A handover can be hundreds of lines long and still leave its recipient unable to deploy, escalate an incident, or roll back a release. Traditional documentation tools help people write notes. **ContextHeist helps people find out what those notes failed to transfer.**
@@ -220,6 +209,16 @@ The [complete engineering dossier](ENGINEERING-DOSSIER.md) preserves the previou
 - Browser-token scoping is not full enterprise authentication; the prototype has not undergone a third-party security audit.
 - External AI and database requests need explicit consent and available Netlify service capacity.
 - Do not upload secrets, confidential runbooks or personal data. Use the synthetic cases for judging.
+
+<p align="center"><a href="https://contextheist-voice-guide.vercel.app/"><img src="docs/assets/aria-voice-guide.svg" width="100%" alt="ARIA — ContextHeist obsidian voice guide"></a></p>
+
+## Meet ARIA — ContextHeist evidence ambassador
+
+[**Talk to ARIA — fast Google-preferred voice**](https://contextheist-voice-guide.vercel.app/) · [Voice guide setup and boundaries](docs/VOICE_GUIDE.md) · [Source](ambassador/index.html)
+
+Explore 23 curated answers, 62 selected documentation passages and seven spoken chapters. Google Indian English Female is preferred when available, then Google US English and system voices. No visitor API key or paid TTS integration. Optional Heart mode downloads a model. ARIA is separate from the submitted Netlify application, AI Detective and Vault; it cannot write data. Use fictional or authorized non-sensitive content only.
+
+[Original ARIA neural guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/).
 
 ## Run locally
 
