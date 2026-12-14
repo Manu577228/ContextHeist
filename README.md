@@ -76,7 +76,7 @@ The new narrated 4K walkthrough follows a fictional Friday release from missing 
 5. Start Blind Arena, verify an answer and review its automatically matched citation.
 6. Optionally consent to AI processing or cloud storage to try the Detective and Vault.
 
-> **Deployment note:** the published site and the GitHub source may currently differ. The team's Netlify production deployments are paused under its operational-credit state; the latest scroll-driven interface is verified in CI but has not been confirmed published. The recorded walkthrough demonstrates the published build available when it was captured. AI and database availability depend on the linked Netlify project's remaining service capacity.
+> **Production verification — 14 December 2026 (IST):** The developer reports that the published ContextHeist Intelligence application and its production functionality were working correctly during a manual check. [Open the live workspace](https://contextheist-intelligence.netlify.app/). This confirms the developer-reported state of the published application at that check, not deployment of every latest source change. The last reported Netlify credit restriction on new production deploys is separate from live application availability; service capacity can change.
 
 ## Product workspace
 
@@ -191,6 +191,7 @@ Repair Intelligence partitions the same contract into **recovered**, **retained*
 | Browser interaction smoke | Passed: page navigation, retained state, Friday Arena, guided case, imports, graph, motion and mouse-wheel scenes |
 | AI and Vault browser transport | Mocked in CI; not a claim of current production service health |
 | Earlier production checks | HTTP 200 AI investigation with a matched citation; database create/read/delete |
+| Production manual check, Dec 14 (IST) | Developer reports live application and production functionality working correctly; exact deployed revision not independently established |
 | Historical December 6 checkpoint | 39 tests passed; tag `v1.0.0`; see archived record |
 
 The [complete engineering dossier](ENGINEERING-DOSSIER.md) preserves the previous README, detailed algorithms, API behavior, diagrams, security notes and dated verification evidence. The [browser smoke script](scripts/atelier-smoke.mjs) and [test suite](tests/) make the checks inspectable.
