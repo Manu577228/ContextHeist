@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link"><b>▶ Watch demo</b></a> ·
+  <a href="https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link"><b><img src="docs/assets/readme-icons/solid/play.svg" width="16" height="16" align="absmiddle" alt=""> Watch demo</b></a> ·
   <a href="#demo">Demo guide</a> ·
   <a href="#why-contextheist">Why</a> ·
   <a href="#product-workspace">Product</a> ·
@@ -33,11 +33,11 @@
 
 | Step | What happens |
 | :--- | :--- |
-| 🔎 **Discover** | Define the knowledge a recipient actually needs, then identify missing supporting evidence. |
-| 🧠 **Investigate** | AI surfaces ambiguities, dependencies, ownership gaps and questions for the author. |
-| 🧩 **Recover** | Add explicitly confirmed information. Model suggestions are not treated as facts. |
-| ✅ **Verify** | Retest the same evidence contract and independently challenge answers and citations. |
-| 🗄️ **Preserve** | Store reviewable investigation snapshots for the next handover. |
+| <img src="docs/assets/readme-icons/solid/search.svg" width="16" height="16" align="absmiddle" alt=""> **Discover** | Define the knowledge a recipient actually needs, then identify missing supporting evidence. |
+| <img src="docs/assets/readme-icons/solid/brain.svg" width="16" height="16" align="absmiddle" alt=""> **Investigate** | AI surfaces ambiguities, dependencies, ownership gaps and questions for the author. |
+| <img src="docs/assets/readme-icons/solid/puzzle.svg" width="16" height="16" align="absmiddle" alt=""> **Recover** | Add explicitly confirmed information. Model suggestions are not treated as facts. |
+| <img src="docs/assets/readme-icons/solid/check.svg" width="16" height="16" align="absmiddle" alt=""> **Verify** | Retest the same evidence contract and independently challenge answers and citations. |
+| <img src="docs/assets/readme-icons/solid/archive.svg" width="16" height="16" align="absmiddle" alt=""> **Preserve** | Store reviewable investigation snapshots for the next handover. |
 
 > [!IMPORTANT]
 > **AI proposes the questions. Humans confirm the missing information. Evidence determines the score.**
@@ -51,7 +51,7 @@
 
 <img src="docs/assets/readme/demo.svg" width="100%" alt="">
 
-### 🚀 Start here
+### <img src="docs/assets/readme-icons/solid/rocket.svg" width="20" height="20" align="absmiddle" alt=""> Start here
 
 - **[Open ContextHeist Intelligence](https://contextheist-intelligence.netlify.app/)**
 - [Original submission-era deployment](https://contextheist-labs.netlify.app/)
@@ -60,7 +60,7 @@
 
 <p align="center"><img src="docs/assets/contextheist-dossier/readme-friday-recovery.svg" width="100%" alt="Friday release: 1 of 4 to 4 of 4, plus 75 percentage points, with all four answers and citations matched."></p>
 
-### 🎬 Five-minute walkthrough · December 11, 2026
+### <img src="docs/assets/readme-icons/solid/film.svg" width="20" height="20" align="absmiddle" alt=""> Five-minute walkthrough · December 11, 2026
 
 - A narrated **4K** story: a fictional Friday release goes from missing context to verified recovery.
 - **Anvi** narration with animated English captions.
@@ -82,7 +82,7 @@
 | `04:09–04:26` | Repair Studio stability retest: **100% → 100%**, zero regressions |
 | `04:26–04:59` | Dedicated workspace views and exportable verification results |
 
-**[▶ Watch the complete five-minute demo on Google Drive](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link)**
+**[<img src="docs/assets/readme-icons/solid/play.svg" width="16" height="16" align="absmiddle" alt=""> Watch the complete five-minute demo on Google Drive](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link)**
 
 <details>
 <summary>Earlier submission-era walkthrough</summary>
@@ -91,7 +91,7 @@
 
 </details>
 
-### ⏱️ Try it yourself in 90 seconds
+### <img src="docs/assets/readme-icons/solid/timer.svg" width="20" height="20" align="absmiddle" alt=""> Try it yourself in 90 seconds
 
 1. **Open** the *Guided case* or the sample Friday release in Handover Studio.
 2. **Challenge** the evidence and inspect the missing source lines.
@@ -114,18 +114,18 @@
 
 | Module | What it does |
 | :--- | :--- |
-| 📝 **Handover Studio** | Capture notes, import text/Markdown, define 1–30 explicit evidence requirements. |
-| 🧪 **Evidence Lab** | Identify present and missing required phrases, with supporting source lines. |
-| 🕵️ **AI Context Detective** | Surface unclear instructions, operational impacts and author questions through Netlify AI Gateway. |
-| 📨 **Author Briefing** | Copy or download prioritized questions; enter confirmed repairs in the workspace. |
-| 🎯 **Blind Challenge Arena** | Test answer and citation together; match a source line automatically or select one manually. |
-| 🕸️ **Knowledge Intelligence Graph** | Inspect requirements and source connections in evidence-map and spatial views. |
-| 📊 **Verification Report** | Compare literal coverage with the baseline and export the result. |
-| 🛠️ **Repair Intelligence Studio** | Lock a fixed contract, retest, classify recovered, retained, regressed and unresolved. |
-| 🔐 **Intelligence Vault** | Save, revisit, restore, compare, export and delete workspace-scoped snapshots. |
-| ⌨️ **Guided Investigation & Command Palette** | Walk through a fictional case or navigate with keyboard shortcuts. |
+| <img src="docs/assets/readme-icons/solid/note.svg" width="16" height="16" align="absmiddle" alt=""> **Handover Studio** | Capture notes, import text/Markdown, define 1–30 explicit evidence requirements. |
+| <img src="docs/assets/readme-icons/solid/flask.svg" width="16" height="16" align="absmiddle" alt=""> **Evidence Lab** | Identify present and missing required phrases, with supporting source lines. |
+| <img src="docs/assets/readme-icons/solid/detective.svg" width="16" height="16" align="absmiddle" alt=""> **AI Context Detective** | Surface unclear instructions, operational impacts and author questions through Netlify AI Gateway. |
+| <img src="docs/assets/readme-icons/solid/mail.svg" width="16" height="16" align="absmiddle" alt=""> **Author Briefing** | Copy or download prioritized questions; enter confirmed repairs in the workspace. |
+| <img src="docs/assets/readme-icons/solid/target.svg" width="16" height="16" align="absmiddle" alt=""> **Blind Challenge Arena** | Test answer and citation together; match a source line automatically or select one manually. |
+| <img src="docs/assets/readme-icons/solid/network.svg" width="16" height="16" align="absmiddle" alt=""> **Knowledge Intelligence Graph** | Inspect requirements and source connections in evidence-map and spatial views. |
+| <img src="docs/assets/readme-icons/solid/chart.svg" width="16" height="16" align="absmiddle" alt=""> **Verification Report** | Compare literal coverage with the baseline and export the result. |
+| <img src="docs/assets/readme-icons/solid/tools.svg" width="16" height="16" align="absmiddle" alt=""> **Repair Intelligence Studio** | Lock a fixed contract, retest, classify recovered, retained, regressed and unresolved. |
+| <img src="docs/assets/readme-icons/solid/trust.svg" width="16" height="16" align="absmiddle" alt=""> **Intelligence Vault** | Save, revisit, restore, compare, export and delete workspace-scoped snapshots. |
+| <img src="docs/assets/readme-icons/solid/keyboard.svg" width="16" height="16" align="absmiddle" alt=""> **Guided Investigation & Command Palette** | Walk through a fictional case or navigate with keyboard shortcuts. |
 
-### 🎨 Interface design · latest source edition
+### <img src="docs/assets/readme-icons/solid/palette.svg" width="20" height="20" align="absmiddle" alt=""> Interface design · latest source edition
 
 <p align="center">
   <img src="public/art/cinema-discover.svg" width="32%" alt="Discover wallpaper: fragmented source archive">
@@ -157,7 +157,7 @@ The Friday release is a **fictional scenario** with four expected answers:
 | Who is the release approver? | `Morgan Lee` |
 | How do I roll back? | `restore the previous deployment` |
 
-### 📈 Results
+### <img src="docs/assets/readme-icons/solid/trend.svg" width="20" height="20" align="absmiddle" alt=""> Results
 
 - **Initial verification:** `1/4` matched **(25%)**, three gaps.
 - **After confirmed repairs:** `4/4` matched **(100%)**, **+75 percentage points**.
@@ -183,7 +183,7 @@ The Friday release is a **fictional scenario** with four expected answers:
 | **Functions** | Validate inputs, handle AI responses, isolate persistence and credentials | [netlify/functions/](netlify/functions/) |
 | **Deploy** | Publish the static application and backend functions | [netlify.toml](netlify.toml) |
 
-### 🔁 How it flows
+### <img src="docs/assets/readme-icons/solid/repeat.svg" width="20" height="20" align="absmiddle" alt=""> How it flows
 
 ```mermaid
 flowchart TD
@@ -207,7 +207,7 @@ flowchart TD
     class G red
 ```
 
-### 🛡️ Trust boundaries
+### <img src="docs/assets/readme-icons/solid/shield.svg" width="20" height="20" align="absmiddle" alt=""> Trust boundaries
 
 - **Server-side AI:** the browser needs no personal model API key.
 - **Quotations:** validated against claimed source lines. Unmatched findings remain advisory.
@@ -221,7 +221,7 @@ flowchart TD
 
 <img src="docs/assets/readme/engineering.svg" width="100%" alt="">
 
-### ⚖️ Two distinct types of intelligence
+### <img src="docs/assets/readme-icons/solid/scale.svg" width="20" height="20" align="absmiddle" alt=""> Two distinct types of intelligence
 
 | Deterministic engine | Semantic engine |
 | :--- | :--- |
@@ -238,7 +238,7 @@ Recovery change (pp) = 100 × (recovered − regressed) / total requirements
 - Repair Intelligence splits the same contract into **recovered**, **retained**, **regressed** and **unresolved**.
 - Editing the requirements invalidates the comparison rather than manufacturing improvement.
 
-### 🧾 Verification record
+### <img src="docs/assets/readme-icons/solid/receipt.svg" width="20" height="20" align="absmiddle" alt=""> Verification record
 
 | Evidence | Result |
 | :--- | :--- |
@@ -254,7 +254,7 @@ Recovery change (pp) = 100 × (recovered − regressed) / total requirements
 - [Complete engineering dossier](ENGINEERING-DOSSIER.md): previous README, algorithms, API behavior, diagrams, security notes, dated evidence
 - [Browser smoke script](scripts/atelier-smoke.mjs) and [test suite](tests/)
 
-### 🧰 Technology
+### <img src="docs/assets/readme-icons/solid/toolbox.svg" width="20" height="20" align="absmiddle" alt=""> Technology
 
 - **Front end:** HTML5, CSS3, native JavaScript ES modules
 - **Visuals:** Canvas/SVG evidence visualization, Web Animations API, responsive styling
@@ -307,7 +307,7 @@ netlify dev
 > Preserve applied database migration names and contents. Do not reset a production schema to fix a local migration discrepancy. Deploy only when the team's plan and credit balance permit.
 
 <details>
-<summary><strong>📂 Repository map and API reference</strong></summary>
+<summary><strong><img src="docs/assets/readme-icons/solid/folder.svg" width="16" height="16" align="absmiddle" alt=""> Repository map and API reference</strong></summary>
 
 | Path | Purpose |
 | :--- | :--- |
@@ -355,7 +355,7 @@ Vault requests use `X-Workspace-Token`. Treat it as sensitive; a lost token may 
 
 <img src="docs/assets/readme/next.svg" width="100%" alt="">
 
-### ⚠️ Limitations
+### <img src="docs/assets/readme-icons/solid/warning.svg" width="20" height="20" align="absmiddle" alt=""> Limitations
 
 - Literal phrase matches can occur in irrelevant or negated text; coverage is **not** semantic correctness or operational readiness.
 - AI can hallucinate, miss details or return unmatched quotations. Humans must verify operational facts.
@@ -363,7 +363,7 @@ Vault requests use `X-Workspace-Token`. Treat it as sensitive; a lost token may 
 - External AI and database requests need explicit consent and available Netlify service capacity.
 - Do not upload secrets, confidential runbooks or personal data. Use the synthetic cases for judging.
 
-### 🔭 Future directions (not shipped)
+### <img src="docs/assets/readme-icons/solid/telescope.svg" width="20" height="20" align="absmiddle" alt=""> Future directions (not shipped)
 
 - Organizational identity
 - Collaborative author review
