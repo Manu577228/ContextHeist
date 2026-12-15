@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://contextheist-intelligence.netlify.app/"><img alt="Launch ContextHeist" src="https://img.shields.io/badge/LAUNCH_WORKSPACE-2563EB?style=for-the-badge"></a>
-  <a href="https://github.com/Manu577228/ContextHeist/actions/runs/48718673674"><img alt="Browser verification passed" src="https://img.shields.io/badge/VERIFICATION-PASSED-374151?style=for-the-badge"></a>
+  <a href="https://github.com/Manu577228/ContextHeist/actions/runs/49380842700"><img alt="Browser verification passed" src="https://img.shields.io/badge/VERIFICATION-PASSED-374151?style=for-the-badge"></a>
   <img alt="Netlify Unwrapped 2026" src="https://img.shields.io/badge/NETLIFY_UNWRAPPED-2026-111827?style=for-the-badge">
 </p>
 
@@ -54,7 +54,6 @@
 ### <img src="docs/assets/readme-icons/solid/rocket.svg" width="20" height="20" align="absmiddle" alt=""> Start here
 
 - **[Open ContextHeist Intelligence](https://contextheist-intelligence.netlify.app/)**
-- [Original submission-era deployment](https://contextheist-labs.netlify.app/)
 - No separate organizational account is required for the browser workspace.
 - The fictional guided case and deterministic evidence checks need no AI requests.
 
@@ -83,13 +82,6 @@
 | `04:26–04:59` | Dedicated workspace views and exportable verification results |
 
 **[<img src="docs/assets/readme-icons/solid/play.svg" width="16" height="16" align="absmiddle" alt=""> Watch the complete five-minute demo on Google Drive](https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?usp=drive_link)**
-
-<details>
-<summary>Earlier submission-era walkthrough</summary>
-
-- [Original 2:30 walkthrough](https://drive.google.com/file/d/15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7/view?usp=drive_link) (older interface)
-
-</details>
 
 ### <img src="docs/assets/readme-icons/solid/timer.svg" width="20" height="20" align="absmiddle" alt=""> Try it yourself in 90 seconds
 
@@ -140,7 +132,7 @@
 - **Accessibility and control:** keyboard controls, reduced-motion support, pause/play, optional timed slideshow, light/dark themes.
 - **Visualization:** represents the current evidence contract, not a model-generated risk forecast.
 
-**Inspect:** [Verified browser build and preview artifacts](https://github.com/Manu577228/ContextHeist/actions/runs/48718673674) · [Interface source](public/lib/signature.mjs) · [Visual evidence engine](public/lib/visual-intelligence.mjs)
+**Inspect:** [Verified browser build and preview artifacts](https://github.com/Manu577228/ContextHeist/actions/runs/49380842700) · [Interface source](public/lib/signature.mjs) · [Visual evidence engine](public/lib/visual-intelligence.mjs)
 
 ---
 
@@ -242,8 +234,9 @@ Recovery change (pp) = 100 × (recovered − regressed) / total requirements
 
 | Evidence | Result |
 | :--- | :--- |
-| Latest application-code CI, Dec 11 | [Run #57 — passed](https://github.com/Manu577228/ContextHeist/actions/runs/48718673674) |
-| Regression suite | Node test runner passed in that run |
+| Latest recorded CI, Dec 15 (IST) | [Passed — commit `0fabd7a`](https://github.com/Manu577228/ContextHeist/actions/runs/49380842700) |
+| Regression suite | 41 tests passed, zero failures in that run |
+| Earlier application-code CI, Dec 11 | [Run #57 — passed](https://github.com/Manu577228/ContextHeist/actions/runs/48718673674) |
 | Browser interaction smoke | Passed: page navigation, retained state, Friday Arena, guided case, imports, graph, motion, mouse-wheel scenes |
 | AI and Vault browser transport | Mocked in CI; not a claim of current production service health |
 | Earlier production checks | HTTP 200 AI investigation with a matched citation; database create/read/delete |
@@ -347,7 +340,6 @@ Vault requests use `X-Workspace-Token`. Treat it as sensitive; a lost token may 
 - **Voices:** Google Indian English Female when available, then Google US English and system voices.
 - **Cost:** no visitor API key or paid TTS integration. Optional Heart mode downloads a model.
 - **Boundaries:** separate from the submitted Netlify application, AI Detective and Vault; it cannot write data. Use fictional or authorized non-sensitive content only.
-- [Original ARIA neural guide](https://hydrogrid-agentic-desk.vercel.app/aria/contextheist/)
 
 ---
 
