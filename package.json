@@ -7,8 +7,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test tests/*.mjs",
-    "dev": "cd public && python -c \"from http.server import SimpleHTTPRequestHandler as Handler, ThreadingHTTPServer; Handler.extensions_map['.mjs']='text/javascript'; print('http://127.0.0.1:8000/', flush=True); ThreadingHTTPServer(('127.0.0.1', 8000), Handler).serve_forever()\""
+    "test": "node --test tests/*.mjs"
   },
   "keywords": [],
   "author": "",

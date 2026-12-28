@@ -2,7 +2,7 @@
   <img src="docs/assets/contextheist-dossier/readme-hero-2026.svg" width="100%" alt="ContextHeist. Nothing important gets lost. Netlify AI Gateway and Database.">
 </p>
 
-<h1 align="center">ContextHeist</h1>
+<h1 align="center">ContextHeist-2026</h1>
 
 <p align="center"><strong>The evidence-first knowledge investigation workspace.</strong><br><em>Turn incomplete workplace handovers into inspectable, human-confirmed knowledge.</em></p>
 
