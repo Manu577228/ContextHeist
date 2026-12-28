@@ -47,7 +47,7 @@
 
 ---
 
-## Demo-Vid
+## Demo
 
 <img src="docs/assets/readme/demo.svg" width="100%" alt="">
 
